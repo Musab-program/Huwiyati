@@ -27,6 +27,11 @@ public class UserLoginInfoModel
     public Guid PersonId { get; set; }
 
     /// <summary>
+    /// Gets or sets the registered email address of the user account.
+    /// </summary>
+    public string Email { get; set; } = string.Empty;
+
+    /// <summary>
     /// Gets or sets the current account status description (e.g. "Active", "Suspended").
     /// </summary>
     public string AccountStatus { get; set; } = string.Empty;

@@ -10,6 +10,7 @@ using Huwiyati.Domain.Entities.Family;
 using Huwiyati.Domain.Entities.Organizations;
 using Huwiyati.Domain.Entities.Notifications;
 using Huwiyati.Domain.Entities.Requests;
+using Huwiyati.Domain.Entities.Chatbot;
 using Huwiyati.Infrastructure.Identity;
 using Huwiyati.Infrastructure.Persistence.Audit;
 using Microsoft.AspNetCore.Identity;
@@ -57,6 +58,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
     public DbSet<ServiceRequest> ServiceRequests { get; set; } = null!;
     public DbSet<RequestStatusHistory> RequestStatusHistories { get; set; } = null!;
     public DbSet<Notification> Notifications { get; set; } = null!;
+    public DbSet<ChatConversation> ChatConversations { get; set; } = null!;
+    public DbSet<ChatMessage> ChatMessages { get; set; } = null!;
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
@@ -102,6 +105,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser, IdentityR
         foreach (var entry in ChangeTracker.Entries())
         {
             if (entry.Entity is AuditLog || entry.State == EntityState.Detached || entry.State == EntityState.Unchanged)
+                continue;
+
+            // Exclude Chatbot entities from audit logging
+            if (entry.Entity is ChatConversation || entry.Entity is ChatMessage)
                 continue;
 
             // Only audit entities that inherit from BaseEntity

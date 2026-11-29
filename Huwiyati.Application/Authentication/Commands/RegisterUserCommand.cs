@@ -29,4 +29,19 @@ public class RegisterUserCommand
     /// Gets or sets the citizen's desired account password.
     /// </summary>
     public string Password { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the unique hardware or fingerprint device identifier.
+    /// </summary>
+    public string DeviceIdentifier { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the user-friendly name of the client device.
+    /// </summary>
+    public string DeviceName { get; set; } = "Unknown Device";
+
+    /// <summary>
+    /// Gets or sets the client operating system and version.
+    /// </summary>
+    public string OperatingSystem { get; set; } = "Unknown OS";
 }

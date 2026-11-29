@@ -9,6 +9,8 @@ using Huwiyati.Infrastructure.BackgroundJobs;
 using Huwiyati.Infrastructure.Identity;
 using Huwiyati.Infrastructure.Persistence;
 using Huwiyati.Infrastructure.Services;
+using Huwiyati.Infrastructure.Chatbot.Options;
+using Huwiyati.Infrastructure.Chatbot.Services;
 
 /// <summary>
 /// Provides extension methods for registering infrastructure services into the dependency injection container.
@@ -99,6 +101,14 @@ public static class DependencyInjection
         // 15. Register Background Jobs
         services.AddHostedService<DocumentExpirationMonitorJob>();
         services.AddHostedService<VerificationCodeCleanupJob>();
+
+        // 16. Register Chatbot Configuration & Services
+        services.Configure<ChatbotOptions>(configuration.GetSection(ChatbotOptions.SectionName));
+        services.AddHttpClient<IAiModelClient, GeminiAiModelClient>(client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(60);
+        });
+        services.AddScoped<IKnowledgeRetriever, KnowledgeRetriever>();
 
         return services;
     }

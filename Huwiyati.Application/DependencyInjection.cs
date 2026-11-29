@@ -1,5 +1,7 @@
 using Huwiyati.Application.Authentication.Commands;
 using Huwiyati.Application.Authentication.Queries;
+using Huwiyati.Application.Chatbot.Commands;
+using Huwiyati.Application.Chatbot.Queries;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Documents.BirthCertificate.Commands;
 using Huwiyati.Application.Documents.BirthCertificate.Queries;
@@ -169,6 +171,10 @@ public static class DependencyInjection
 
             // Register File Storage Handlers
             services.AddScoped<UploadPhotoHandler>();
+
+            // Register Chatbot Handlers
+            services.AddScoped<SendChatMessageHandler>();
+            services.AddScoped<GetConversationMessagesHandler>();
 
             return services;
         }

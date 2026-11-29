@@ -76,16 +76,22 @@ public class RegisterHandler
         if (existingUserId.HasValue && existingUserId.Value != Guid.Empty)
         {
             var accountDetails = await _identityService.GetUserAccountDetailsByPersonIdAsync(person.Id, cancellationToken);
-            if (accountDetails != null && accountDetails.Status == AccountStatus.Active)
+            if (accountDetails == null || accountDetails.Status != AccountStatus.PendingActivation)
             {
-                return ApiResponse<RegisterResultDto>.Failure(
-                    "An account with this National Number already exists and is active. Please login.",
-                    statusCode: 400);
+                var (message, statusCode) = accountDetails?.Status switch
+                {
+                    AccountStatus.Active => ("An account with this National Number already exists and is active. Please login.", 400),
+                    AccountStatus.Suspended => ("An account with this National Number is suspended. Please visit a service center to reactivate it.", 403),
+                    AccountStatus.Deactivated => ("An account with this National Number is deactivated. Please reactivate it instead of registering again.", 403),
+                    _ => ("An account with this National Number already exists.", 400)
+                };
+
+                return ApiResponse<RegisterResultDto>.Failure(message, statusCode: statusCode);
             }
 
-            // Account exists but not active (e.g. email typo) -> allow updating email/phone/password
+            // Account exists and is PendingActivation (e.g. email typo) -> allow updating email/phone/password
             var emailTaken = await _identityService.UserExistsWithEmailAsync(command.Email, cancellationToken);
-            if (emailTaken && accountDetails?.Email != command.Email)
+            if (emailTaken && !string.Equals(accountDetails.Email, command.Email, StringComparison.OrdinalIgnoreCase))
             {
                 return ApiResponse<RegisterResultDto>.Failure(
                     "An account with this email address already exists.",
@@ -145,6 +151,35 @@ public class RegisterHandler
             }
 
             targetUserId = createUserResult.UserId;
+        }
+
+        // 5.1 Register device as untrusted until registration OTP verification succeeds (composite key: UserId + DeviceIdentifier)
+        if (!string.IsNullOrWhiteSpace(command.DeviceIdentifier))
+        {
+            var existingDevice = await _context.UserDevices
+                .FirstOrDefaultAsync(
+                    d => d.UserId == targetUserId && d.DeviceIdentifier == command.DeviceIdentifier,
+                    cancellationToken);
+
+            if (existingDevice == null)
+            {
+                var newDevice = new UserDevice
+                {
+                    UserId = targetUserId,
+                    DeviceIdentifier = command.DeviceIdentifier,
+                    DeviceName = string.IsNullOrWhiteSpace(command.DeviceName) ? "Unknown Device" : command.DeviceName,
+                    OperatingSystem = string.IsNullOrWhiteSpace(command.OperatingSystem) ? "Unknown OS" : command.OperatingSystem,
+                    IsTrusted = false,
+                    CreatedAt = DateTime.UtcNow
+                };
+                await _context.UserDevices.AddAsync(newDevice, cancellationToken);
+            }
+            else
+            {
+                existingDevice.DeviceName = string.IsNullOrWhiteSpace(command.DeviceName) ? existingDevice.DeviceName : command.DeviceName;
+                existingDevice.OperatingSystem = string.IsNullOrWhiteSpace(command.OperatingSystem) ? existingDevice.OperatingSystem : command.OperatingSystem;
+                existingDevice.IsTrusted = false;
+            }
         }
 
         // 6. Generate 6-digit OTP verification code valid for 5 minutes

@@ -2,6 +2,7 @@ namespace Huwiyati.Application.Common.Interfaces;
 
 using Huwiyati.Domain.Entities.Audit;
 using Huwiyati.Domain.Entities.Authentication;
+using Huwiyati.Domain.Entities.Chatbot;
 using Huwiyati.Domain.Entities.CivilRegistry;
 using Huwiyati.Domain.Entities.Documents;
 using Huwiyati.Domain.Entities.Family;
@@ -114,6 +115,9 @@ public interface IApplicationDbContext
     /// Gets or sets the database set for user notifications.
     /// </summary>
     DbSet<Notification> Notifications { get; set; }
+
+    DbSet<ChatConversation> ChatConversations { get; set; }
+    DbSet<ChatMessage> ChatMessages { get; set; }
 
     /// <summary>
     /// Saves all changes made in this context to the underlying database asynchronously.

@@ -58,8 +58,22 @@ public class VerifyOTPHandler
                 statusCode: 400);
         }
 
-        // 5. Mark code as used
+        // 5. Mark code as used and trust the registered device if provided
         verificationCode.IsUsed = true;
+
+        if (!string.IsNullOrWhiteSpace(command.DeviceIdentifier))
+        {
+            var device = await _context.UserDevices
+                .FirstOrDefaultAsync(
+                    d => d.UserId == command.UserId && d.DeviceIdentifier == command.DeviceIdentifier,
+                    cancellationToken);
+
+            if (device != null)
+            {
+                device.IsTrusted = true;
+            }
+        }
+
         await _context.SaveChangesAsync(cancellationToken);
 
         // 6. Return success (Account remains PendingActivation for physical verification)

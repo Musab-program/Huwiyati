@@ -1,5 +1,6 @@
 namespace Huwiyati.API.Controllers.Documents;
 
+using Huwiyati.Application.Common;
 using Huwiyati.Application.Documents.NationalIdCard.Commands;
 using Huwiyati.Application.Documents.NationalIdCard.Queries;
 using Huwiyati.Domain.Constants;
@@ -12,6 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 [ApiController]
 [Route("api/v1/national-id-cards")]
 [Authorize(Roles = $"{AppRoles.Employee},{AppRoles.Admin}")]
+[Tags("National ID")]
 public class NationalIdCardController : ControllerBase
 {
     private readonly IssueNationalIdCardHandler _issueNationalIdCardHandler;
@@ -68,6 +70,16 @@ public class NationalIdCardController : ControllerBase
     /// Update existing citizen details linked to an active National ID Card
     /// </summary>
     [HttpPut("person-data")]
+    [Consumes("application/json")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status500InternalServerError)]
+    [EndpointName("Update National ID")]
+    [EndpointSummary("Update Person data")]
+    [EndpointDescription("Description")]
+
     public async Task<IActionResult> UpdatePersonData(
         [FromBody] UpdatePersonDataCommand command,
         CancellationToken cancellationToken)

@@ -40,5 +40,9 @@ public class RegisterUserCommandValidator : AbstractValidator<RegisterUserComman
             .Matches(@"[A-Z]").WithMessage("Password must contain at least one uppercase letter.")
             .Matches(@"[a-z]").WithMessage("Password must contain at least one lowercase letter.")
             .Matches(@"[0-9]").WithMessage("Password must contain at least one number.");
+
+        // 6. Device Identifier validation
+        RuleFor(x => x.DeviceIdentifier)
+            .NotEmpty().WithMessage("Device Identifier is required.");
     }
 }

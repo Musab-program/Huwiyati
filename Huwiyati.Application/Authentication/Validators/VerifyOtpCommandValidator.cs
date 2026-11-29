@@ -20,5 +20,8 @@ public class VerifyOtpCommandValidator : AbstractValidator<VerifyOTPCommand>
             .NotEmpty().WithMessage("Verification code is required.")
             .Length(6).WithMessage("Verification code must be exactly 6 digits.")
             .Matches(@"^\d{6}$").WithMessage("Verification code must contain only numbers.");
+
+        RuleFor(x => x.DeviceIdentifier)
+            .NotEmpty().WithMessage("Device Identifier is required.");
     }
 }
