@@ -87,6 +87,7 @@ public class ReactivateAccountHandler
             Expiration = tokenModel.Expiration,
             NationalNumber = command.NationalNumber,
             FullName = fullName,
+            Email = userLoginInfo.Email,
             AccountStatus = "Active",
             RequiresDeviceVerification = false
         }, message: "Account reactivated successfully. Login completed.");

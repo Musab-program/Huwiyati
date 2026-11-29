@@ -21,4 +21,10 @@
     <ProjectReference Include="..\Huwiyati.Domain\Huwiyati.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Chatbot\KnowledgeBase\**\*.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

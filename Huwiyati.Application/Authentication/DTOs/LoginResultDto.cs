@@ -43,6 +43,11 @@ public class LoginResultDto
     public string FullName { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets the user's registered email address.
+    /// </summary>
+    public string Email { get; set; } = string.Empty;
+
+    /// <summary>
     /// Gets or sets the account status string.
     /// </summary>
     public string AccountStatus { get; set; } = string.Empty;

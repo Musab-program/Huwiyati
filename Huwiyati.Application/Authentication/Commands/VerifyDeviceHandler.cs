@@ -82,6 +82,7 @@ public class VerifyDeviceHandler
         // 3. Get Citizen Name and Issue JWT Token
         var person = await _context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == command.NationalNumber, cancellationToken);
         var fullName = person != null ? $"{person.FirstName} {person.FatherName} {person.GrandfatherName} {person.FamilyName}".Trim() : command.NationalNumber;
+        var contactInfo = await _identityService.GetUserContactAndPersonIdAsync(userId.Value, cancellationToken);
         var roles = await _identityService.GetUserRolesAsync(userId.Value, cancellationToken);
 
         var tokenModel = _tokenService.GenerateToken(userId.Value,
@@ -97,6 +98,7 @@ public class VerifyDeviceHandler
             Expiration = tokenModel.Expiration,
             NationalNumber = command.NationalNumber,
             FullName = fullName,
+            Email = contactInfo?.Email ?? string.Empty,
             AccountStatus = "Active",
             RequiresDeviceVerification = false
         }, message: "Device verified successfully. Login completed.");

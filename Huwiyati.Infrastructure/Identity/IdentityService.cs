@@ -139,6 +139,7 @@ public class IdentityService : IIdentityService
             Succeeded = true,
             UserId = user.Id,
             PersonId = user.PersonId,
+            Email = user.Email ?? string.Empty,
             AccountStatus = user.Status.ToString(),
             Roles = roles.ToList()
         };

@@ -188,6 +188,7 @@ public class LoginHandler
                     RefreshTokenExpiration = tokenModel.RefreshTokenExpiration,
                     NationalNumber = command.NationalNumber,
                     FullName = fullName,
+                    Email = userLoginInfo.Email,
                     AccountStatus = userLoginInfo.AccountStatus,
                     RequiresDeviceVerification = false
                 },
@@ -227,11 +228,17 @@ public class LoginHandler
         await _newDeviceLoginAttemptEventHandler.HandleAsync(newDeviceLoginAttemptEvent, cancellation);
 
         // Send OTP via Email Service securely
-        var contactInfo = await _identityService.GetUserContactAndPersonIdAsync(userLoginInfo.UserId, cancellation);
-        if (contactInfo.HasValue && !string.IsNullOrWhiteSpace(contactInfo.Value.Email))
+        var targetEmail = userLoginInfo.Email;
+        if (string.IsNullOrWhiteSpace(targetEmail))
+        {
+            var contactInfo = await _identityService.GetUserContactAndPersonIdAsync(userLoginInfo.UserId, cancellation);
+            targetEmail = contactInfo?.Email ?? string.Empty;
+        }
+
+        if (!string.IsNullOrWhiteSpace(targetEmail))
         {
             var emailSent = await _emailService.SendOtpEmailAsync(
-                contactInfo.Value.Email,
+                targetEmail,
                 "رمز التحقق - تسجيل الدخول من جهاز جديد",
                 otpCode,
                 "التحقق من تسجيل الدخول من جهاز جديد",
@@ -252,6 +259,7 @@ public class LoginHandler
                 AccessToken = string.Empty,
                 NationalNumber = command.NationalNumber,
                 FullName = fullName,
+                Email = targetEmail,
                 AccountStatus = userLoginInfo.AccountStatus,
                 RequiresDeviceVerification = true
             },

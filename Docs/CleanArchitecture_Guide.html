@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل معمارية ASP.NET Core Clean Architecture الشامل - مشروع هويتي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --bg-code: #0d1117;
+            --border-color: #374151;
+            --border-accent: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-heading: #ffffff;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --secondary: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.8;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            overflow-y: auto;
+            padding: 1.5rem 1rem;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-logo span {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-logo small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.35rem;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 0.9rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--bg-card);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+
+        /* Main Content Container */
+        .content-area {
+            margin-right: var(--sidebar-width);
+            flex: 1;
+            padding: 2.5rem 3rem;
+            max-width: 1200px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, rgba(31, 41, 55, 0.8), rgba(17, 24, 39, 0.9));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px -5px var(--primary-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-heading);
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--bg-card);
+            color: #93c5fd;
+            border: 1px solid #3b82f655;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .step-num {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-heading);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #93c5fd;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+
+        p, ul, ol {
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            padding-right: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Architecture Diagram Box */
+        .diagram-container {
+            background-color: var(--bg-code);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            direction: ltr;
+            font-family: 'Fira Code', monospace;
+            color: #60a5fa;
+            line-height: 1.4;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Focus & Tip Boxes */
+        .callout {
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0;
+            border-right: 4px solid;
+            background-color: var(--bg-secondary);
+        }
+
+        .callout-focus {
+            border-color: var(--accent-yellow);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .callout-focus strong {
+            color: var(--accent-yellow);
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .callout-tip {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .callout-tip strong {
+            color: var(--accent-green);
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .callout-danger {
+            border-color: var(--accent-red);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .callout-danger strong {
+            color: var(--accent-red);
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        /* Code Blocks */
+        .code-box {
+            background-color: var(--bg-code);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 1.2rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            direction: ltr;
+        }
+
+        .code-header span {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            color: #93c5fd;
+        }
+
+        .copy-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 3px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        pre {
+            padding: 1.2rem;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Syntax simulation */
+        .c-kw { color: #f472b6; font-weight: 600; }
+        .c-tp { color: #38bdf8; font-weight: 600; }
+        .c-fn { color: #818cf8; }
+        .c-st { color: #a7f3d0; }
+        .c-cm { color: #6b7280; font-style: italic; }
+        .c-pr { color: #fbbf24; }
+
+        /* Search Keywords Tag Cloud */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 0.8rem;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+
+        .search-tag {
+            background-color: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Golden Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .rule-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .rule-card h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rule-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+            .content-area {
+                margin-right: 0;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div>
+                <span>🏛️ دليل المعمارية</span>
+                <small>ASP.NET Core Clean Architecture</small>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#overview">نظرة عامة على المعمارية</a></li>
+            <li><a href="#step-1">المرحلة 1: هيكلة الـ Solution</a></li>
+            <li><a href="#step-2">المرحلة 2: طبقة الـ Domain</a></li>
+            <li><a href="#step-3">المرحلة 3: طبقة الـ Infrastructure</a></li>
+            <li><a href="#step-4">المرحلة 4: طبقة الـ Application</a></li>
+            <li><a href="#step-5">المرحلة 5: الأمان وخدمات الهوية</a></li>
+            <li><a href="#step-6">المرحلة 6: طبقة الـ API والعرض</a></li>
+            <li><a href="#step-7">المرحلة 7: التوثيق والاختبار</a></li>
+            <li><a href="#golden-rules">القواعد الذهبية العشر</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>خارطة الطريق لبناء تطبيق ASP.NET Core احترافي</h1>
+            <p>دليل عملي تفصيلي لبناء مشاريع المؤسسات الرقمية الكبرى باتباع معمارية <strong>Clean Architecture</strong> ونمط <strong>DDD</strong> من الصفر وحتى النشر والتوثيق، مستوحى من هيكل مشروع <strong>هويتي (Huwiyati)</strong>.</p>
+            <div class="hero-badges">
+                <span class="badge">.NET 9.0</span>
+                <span class="badge">C# 13</span>
+                <span class="badge">Clean Architecture</span>
+                <span class="badge">EF Core 9</span>
+                <span class="badge">CQRS & MediatR</span>
+                <span class="badge">RESTful OpenAPI</span>
+            </div>
+        </div>
+
+        <!-- Section: Overview -->
+        <section id="overview">
+            <div class="section-header">
+                <h2>نظرة عامة: مبدأ اتجاه التبعيات (The Dependency Rule)</h2>
+            </div>
+            <p>في معمارية الـ <strong>Clean Architecture</strong>، القاعدة الأهم على الإطلاق هي: <strong>التبعيات تتجه دائماً للداخل نحو النواة (Domain)</strong>. النواة لا تعرف شيئاً عن قاعدة البيانات، ولا عن الـ API، ولا عن أي مكتبات خارجية.</p>
+
+            <div class="diagram-container">
+┌────────────────────────────────────────────────────────┐
+│                      Huwiyati.API                      │  (Controllers, Middlewares, Program.cs)
+└───────────────────────────┬────────────────────────────┘
+                            │
+                            ▼
+┌────────────────────────────────────────────────────────┐
+│                Huwiyati.Infrastructure                 │  (EF Core, SQL Server, Email, Identity)
+└─────────────┬────────────────────────────┬─────────────┘
+              │                            │
+              ▼                            │
+┌───────────────────────────┐              │
+│   Huwiyati.Application    │              │  (Use Cases, CQRS, DTOs, Validation)
+└─────────────┬─────────────┘              │
+              │                            │
+              ▼                            ▼
+┌────────────────────────────────────────────────────────┐
+│                    Huwiyati.Domain                     │  (Entities, Enums, Value Objects) [Zero Dependencies]
+└────────────────────────────────────────────────────────┘
+            </div>
+
+            <div class="callout callout-tip">
+                <strong>💡 ما الفائدة من هذا الفصل المعماري؟</strong>
+                لو قررت غداً تغيير قاعدة البيانات من SQL Server إلى PostgreSQL، أو استبدال مكتبة بأخرى، فلن تلمس سطراً واحداً في منطق النظام الأساسي (Domain) أو حالات الاستخدام (Application).
+            </div>
+        </section>
+
+        <!-- Section: Step 1 -->
+        <section id="step-1">
+            <div class="section-header">
+                <div class="step-num">1</div>
+                <h2>المرحلة 1: بناء الـ Solution وإنشاء المشاريع الأربعة</h2>
+            </div>
+            <p>نبدأ بإنشاء الـ <code>Solution</code> والمشاريع عبر أوامر <code>.NET CLI</code> وربط التبعيات بينها بدقة متناهية.</p>
+
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Terminal / PowerShell</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-cm"># 1. إنشاء الـ Solution</span>
+dotnet new sln -n Huwiyati
+
+<span class="c-cm"># 2. إنشاء المشاريع الثلاثة كـ Class Libraries ومشروع الـ API</span>
+dotnet new classlib -n Huwiyati.Domain
+dotnet new classlib -n Huwiyati.Application
+dotnet new classlib -n Huwiyati.Infrastructure
+dotnet new webapi -n Huwiyati.API
+
+<span class="c-cm"># 3. إضافة المشاريع إلى الـ Solution</span>
+dotnet sln add Huwiyati.Domain/Huwiyati.Domain.csproj
+dotnet sln add Huwiyati.Application/Huwiyati.Application.csproj
+dotnet sln add Huwiyati.Infrastructure/Huwiyati.Infrastructure.csproj
+dotnet sln add Huwiyati.API/Huwiyati.API.csproj
+
+<span class="c-cm"># 4. ربط المراجع (Dependencies) حسب قواعد المعمارية النظيفة</span>
+<span class="c-cm"># Application يعتمد فقط على Domain</span>
+dotnet add Huwiyati.Application/Huwiyati.Application.csproj reference Huwiyati.Domain/Huwiyati.Domain.csproj
+
+<span class="c-cm"># Infrastructure يعتمد على Application و Domain</span>
+dotnet add Huwiyati.Infrastructure/Huwiyati.Infrastructure.csproj reference Huwiyati.Application/Huwiyati.Application.csproj
+dotnet add Huwiyati.Infrastructure/Huwiyati.Infrastructure.csproj reference Huwiyati.Domain/Huwiyati.Domain.csproj
+
+<span class="c-cm"># API يعتمد على Application و Infrastructure</span>
+dotnet add Huwiyati.API/Huwiyati.API.csproj reference Huwiyati.Application/Huwiyati.Application.csproj
+dotnet add Huwiyati.API/Huwiyati.API.csproj reference Huwiyati.Infrastructure/Huwiyati.Infrastructure.csproj</code></pre>
+            </div>
+
+            <div class="callout callout-focus">
+                <strong>🎯 أهم الأشياء التي تركز عليها في هذه المرحلة:</strong>
+                <ul>
+                    <li><strong>قاعدة ذهبية:</strong> مشروع <code>Domain</code> يجب ألا يحتوي على أي <code>Project Reference</code> لأي مشروع آخر داخل الـ Solution.</li>
+                    <li>تأكد أن جميع المشاريع موحدة على نفس إصدار الدوت نت (مثلاً: <code>net9.0</code>) في ملفات <code>.csproj</code>.</li>
+                </ul>
+                <div class="tags-container">
+                    <span class="search-tag">dotnet sln add</span>
+                    <span class="search-tag">dotnet add reference</span>
+                    <span class="search-tag">Clean Architecture Project References</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Step 2 -->
+        <section id="step-2">
+            <div class="section-header">
+                <div class="step-num">2</div>
+                <h2>المرحلة 2: طبقة الـ Domain (نواة النظام)</h2>
+            </div>
+            <p>هنا نقوم ببناء الـ <code>Entities</code> والـ <code>Enums</code> والـ <code>Value Objects</code>. هذه الطبقة تمثل لغة العمل الحقيقية وتكون نقية وخالية من أي حزم بيانات أو أطر خارجية.</p>
+
+            <h3>1. الكلاس الأساسي المشترك (BaseAuditableEntity)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.Domain/Common/BaseAuditableEntity.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">namespace</span> Huwiyati.Domain.Common;
+
+<span class="c-kw">public abstract class</span> <span class="c-tp">BaseAuditableEntity</span>
+{
+    <span class="c-kw">public</span> <span class="c-tp">Guid</span> <span class="c-pr">Id</span> { <span class="c-kw">get</span>; <span class="c-kw">protected set</span>; } = <span class="c-tp">Guid</span>.<span class="c-fn">NewGuid</span>();
+    <span class="c-kw">public</span> <span class="c-tp">DateTime</span> <span class="c-pr">CreatedAt</span> { <span class="c-kw">get</span>; <span class="c-kw">set</span>; } = <span class="c-tp">DateTime</span>.<span class="c-pr">UtcNow</span>;
+    <span class="c-kw">public string</span>? <span class="c-pr">CreatedBy</span> { <span class="c-kw">get</span>; <span class="c-kw">set</span>; }
+    <span class="c-kw">public</span> <span class="c-tp">DateTime</span>? <span class="c-pr">UpdatedAt</span> { <span class="c-kw">get</span>; <span class="c-kw">set</span>; }
+    <span class="c-kw">public string</span>? <span class="c-pr">UpdatedBy</span> { <span class="c-kw">get</span>; <span class="c-kw">set</span>; }
+    <span class="c-kw">public bool</span> <span class="c-pr">IsDeleted</span> { <span class="c-kw">get</span>; <span class="c-kw">protected set</span>; } = <span class="c-kw">false</span>;
+
+    <span class="c-kw">public void</span> <span class="c-fn">SoftDelete</span>() => <span class="c-pr">IsDeleted</span> = <span class="c-kw">true</span>;
+}</code></pre>
+            </div>
+
+            <h3>2. نموذج الكيان الحقيقي (Citizen Entity)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.Domain/Entities/Citizen.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">using</span> Huwiyati.Domain.Common;
+<span class="c-kw">using</span> Huwiyati.Domain.Enums;
+
+<span class="c-kw">namespace</span> Huwiyati.Domain.Entities;
+
+<span class="c-kw">public class</span> <span class="c-tp">Citizen</span> : <span class="c-tp">BaseAuditableEntity</span>
+{
+    <span class="c-kw">public string</span> <span class="c-pr">NationalNumber</span> { <span class="c-kw">get</span>; <span class="c-kw">private set</span>; } = <span class="c-kw">null</span>!;
+    <span class="c-kw">public string</span> <span class="c-pr">FullName</span> { <span class="c-kw">get</span>; <span class="c-kw">private set</span>; } = <span class="c-kw">null</span>!;
+    <span class="c-kw">public</span> <span class="c-tp">DateTime</span> <span class="c-pr">BirthDate</span> { <span class="c-kw">get</span>; <span class="c-kw">private set</span>; }
+    <span class="c-kw">public</span> <span class="c-tp">Gender</span> <span class="c-pr">Gender</span> { <span class="c-kw">get</span>; <span class="c-kw">private set</span>; }
+    <span class="c-kw">public</span> <span class="c-tp">CitizenStatus</span> <span class="c-pr">Status</span> { <span class="c-kw">get</span>; <span class="c-kw">private set</span>; }
+
+    <span class="c-kw">private</span> <span class="c-fn">Citizen</span>() { }
+
+    <span class="c-kw">public</span> <span class="c-fn">Citizen</span>(<span class="c-tp">string</span> nationalNumber, <span class="c-tp">string</span> fullName, <span class="c-tp">DateTime</span> birthDate, <span class="c-tp">Gender</span> gender)
+    {
+        <span class="c-kw">if</span> (<span class="c-tp">string</span>.<span class="c-fn">IsNullOrWhiteSpace</span>(nationalNumber) || nationalNumber.<span class="c-pr">Length</span> != 11)
+            <span class="c-kw">throw new</span> <span class="c-tp">ArgumentException</span>(<span class="c-st">"الرقم الوطني يجب أن يتكون من 11 رقماً."</span>);
+
+        <span class="c-pr">NationalNumber</span> = nationalNumber;
+        <span class="c-pr">FullName</span> = fullName;
+        <span class="c-pr">BirthDate</span> = birthDate;
+        <span class="c-pr">Gender</span> = gender;
+        <span class="c-pr">Status</span> = <span class="c-tp">CitizenStatus</span>.<span class="c-pr">Active</span>;
+    }
+
+    <span class="c-kw">public void</span> <span class="c-fn">SuspendAccount</span>(<span class="c-tp">string</span> reason)
+    {
+        <span class="c-pr">Status</span> = <span class="c-tp">CitizenStatus</span>.<span class="c-pr">Suspended</span>;
+    }
+}</code></pre>
+            </div>
+
+            <div class="callout callout-focus">
+                <strong>🎯 أهم الأشياء التي تركز عليها في طبقة الـ Domain:</strong>
+                <ul>
+                    <li><strong>حماية الكبسلة (Encapsulation):</strong> اجعل الخصائص <code>private set</code> أو <code>protected set</code>، ولا تجعلها <code>public set</code>.</li>
+                    <li><strong>تجنب التبعيات الخارجية:</strong> لا تثبت حزم <code>EF Core</code> داخل الـ <code>Domain</code> إطلاقاً.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section: Step 3 -->
+        <section id="step-3">
+            <div class="section-header">
+                <div class="step-num">3</div>
+                <h2>المرحلة 3: طبقة الـ Infrastructure وقاعدة البيانات</h2>
+            </div>
+            <p>هنا نقوم بإعداد الـ <code>DbContext</code> وإعدادات الجداول عبر الـ <code>Fluent API</code> وتوليد الترحيلات (<code>Migrations</code>).</p>
+
+            <h3>1. إعداد تكوين الكيان (Entity Configuration)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.Infrastructure/Persistence/Configurations/CitizenConfiguration.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">using</span> Huwiyati.Domain.Entities;
+<span class="c-kw">using</span> Microsoft.EntityFrameworkCore;
+<span class="c-kw">using</span> Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+<span class="c-kw">namespace</span> Huwiyati.Infrastructure.Persistence.Configurations;
+
+<span class="c-kw">public class</span> <span class="c-tp">CitizenConfiguration</span> : <span class="c-tp">IEntityTypeConfiguration</span>&lt;<span class="c-tp">Citizen</span>&gt;
+{
+    <span class="c-kw">public void</span> <span class="c-fn">Configure</span>(<span class="c-tp">EntityTypeBuilder</span>&lt;<span class="c-tp">Citizen</span>&gt; builder)
+    {
+        builder.<span class="c-fn">ToTable</span>(<span class="c-st">"Citizens"</span>);
+
+        builder.<span class="c-fn">HasKey</span>(c => c.<span class="c-pr">Id</span>);
+
+        builder.<span class="c-fn">Property</span>(c => c.<span class="c-pr">NationalNumber</span>)
+            .<span class="c-fn">IsRequired</span>()
+            .<span class="c-fn">HasMaxLength</span>(11);
+
+        builder.<span class="c-fn">HasIndex</span>(c => c.<span class="c-pr">NationalNumber</span>)
+            .<span class="c-fn">IsUnique</span>();
+
+        builder.<span class="c-fn">Property</span>(c => c.<span class="c-pr">FullName</span>)
+            .<span class="c-fn">IsRequired</span>()
+            .<span class="c-fn">HasMaxLength</span>(200);
+
+        builder.<span class="c-fn">HasQueryFilter</span>(c => !c.<span class="c-pr">IsDeleted</span>);
+    }
+}</code></pre>
+            </div>
+
+            <h3>2. سياق قاعدة البيانات (ApplicationDbContext)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.Infrastructure/Persistence/ApplicationDbContext.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">using</span> System.Reflection;
+<span class="c-kw">using</span> Huwiyati.Domain.Entities;
+<span class="c-kw">using</span> Microsoft.EntityFrameworkCore;
+
+<span class="c-kw">namespace</span> Huwiyati.Infrastructure.Persistence;
+
+<span class="c-kw">public class</span> <span class="c-tp">ApplicationDbContext</span> : <span class="c-tp">DbContext</span>
+{
+    <span class="c-kw">public</span> <span class="c-fn">ApplicationDbContext</span>(<span class="c-tp">DbContextOptions</span>&lt;<span class="c-tp">ApplicationDbContext</span>&gt; options) : <span class="c-kw">base</span>(options) { }
+
+    <span class="c-kw">public</span> <span class="c-tp">DbSet</span>&lt;<span class="c-tp">Citizen</span>&gt; <span class="c-pr">Citizens</span> =&gt; <span class="c-fn">Set</span>&lt;<span class="c-tp">Citizen</span>&gt;();
+
+    <span class="c-kw">protected override void</span> <span class="c-fn">OnModelCreating</span>(<span class="c-tp">ModelBuilder</span> modelBuilder)
+    {
+        <span class="c-kw">base</span>.<span class="c-fn">OnModelCreating</span>(modelBuilder);
+        modelBuilder.<span class="c-fn">ApplyConfigurationsFromAssembly</span>(<span class="c-tp">Assembly</span>.<span class="c-fn">GetExecutingAssembly</span>());
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Section: Step 4 -->
+        <section id="step-4">
+            <div class="section-header">
+                <div class="step-num">4</div>
+                <h2>المرحلة 4: طبقة الـ Application ونمط الـ CQRS</h2>
+            </div>
+            <p>تنفيذ حالات الاستخدام عبر الأوامر والاستعلامات مع استخدام مكتبة <code>FluentValidation</code> للتحقق من المدخلات.</p>
+
+            <h3>1. نموذج الأمر (Command & Validator & Handler)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.Application/Citizens/Commands/RegisterCitizenCommand.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">using</span> FluentValidation;
+<span class="c-kw">using</span> MediatR;
+<span class="c-kw">using</span> Huwiyati.Domain.Entities;
+<span class="c-kw">using</span> Huwiyati.Domain.Enums;
+<span class="c-kw">using</span> Huwiyati.Application.Common.Interfaces;
+
+<span class="c-kw">namespace</span> Huwiyati.Application.Citizens.Commands;
+
+<span class="c-kw">public record</span> <span class="c-tp">RegisterCitizenCommand</span>(
+    <span class="c-tp">string</span> <span class="c-pr">NationalNumber</span>,
+    <span class="c-tp">string</span> <span class="c-pr">FullName</span>,
+    <span class="c-tp">DateTime</span> <span class="c-pr">BirthDate</span>,
+    <span class="c-tp">Gender</span> <span class="c-pr">Gender</span>
+) : <span class="c-tp">IRequest</span>&lt;<span class="c-tp">Guid</span>&gt;;
+
+<span class="c-kw">public class</span> <span class="c-tp">RegisterCitizenCommandValidator</span> : <span class="c-tp">AbstractValidator</span>&lt;<span class="c-tp">RegisterCitizenCommand</span>&gt;
+{
+    <span class="c-kw">public</span> <span class="c-fn">RegisterCitizenCommandValidator</span>()
+    {
+        <span class="c-fn">RuleFor</span>(x => x.<span class="c-pr">NationalNumber</span>)
+            .<span class="c-fn">NotEmpty</span>().<span class="c-fn">WithMessage</span>(<span class="c-st">"الرقم الوطني مطلوب"</span>)
+            .<span class="c-fn">Length</span>(11).<span class="c-fn">WithMessage</span>(<span class="c-st">"الرقم الوطني يجب أن يكون 11 خانة"</span>);
+
+        <span class="c-fn">RuleFor</span>(x => x.<span class="c-pr">FullName</span>)
+            .<span class="c-fn">NotEmpty</span>().<span class="c-fn">WithMessage</span>(<span class="c-st">"الاسم الكامل مطلوب"</span>)
+            .<span class="c-fn">MaximumLength</span>(200);
+
+        <span class="c-fn">RuleFor</span>(x => x.<span class="c-pr">BirthDate</span>)
+            .<span class="c-fn">LessThan</span>(<span class="c-tp">DateTime</span>.<span class="c-pr">UtcNow</span>).<span class="c-fn">WithMessage</span>(<span class="c-st">"تاريخ الميلاد لا يمكن أن يكون في المستقبل"</span>);
+    }
+}
+
+<span class="c-kw">public class</span> <span class="c-tp">RegisterCitizenCommandHandler</span> : <span class="c-tp">IRequestHandler</span>&lt;<span class="c-tp">RegisterCitizenCommand</span>, <span class="c-tp">Guid</span>&gt;
+{
+    <span class="c-kw">private readonly</span> <span class="c-tp">IApplicationDbContext</span> <span class="c-pr">_context</span>;
+
+    <span class="c-kw">public</span> <span class="c-fn">RegisterCitizenCommandHandler</span>(<span class="c-tp">IApplicationDbContext</span> context)
+    {
+        <span class="c-pr">_context</span> = context;
+    }
+
+    <span class="c-kw">public async</span> <span class="c-tp">Task</span>&lt;<span class="c-tp">Guid</span>&gt; <span class="c-fn">Handle</span>(<span class="c-tp">RegisterCitizenCommand</span> request, <span class="c-tp">CancellationToken</span> cancellationToken)
+    {
+        <span class="c-kw">var</span> citizen = <span class="c-kw">new</span> <span class="c-tp">Citizen</span>(
+            request.<span class="c-pr">NationalNumber</span>,
+            request.<span class="c-pr">FullName</span>,
+            request.<span class="c-pr">BirthDate</span>,
+            request.<span class="c-pr">Gender</span>
+        );
+
+        <span class="c-pr">_context</span>.<span class="c-pr">Citizens</span>.<span class="c-fn">Add</span>(citizen);
+        <span class="c-kw">await</span> <span class="c-pr">_context</span>.<span class="c-fn">SaveChangesAsync</span>(cancellationToken);
+
+        <span class="c-kw">return</span> citizen.<span class="c-pr">Id</span>;
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Section: Step 5 -->
+        <section id="step-5">
+            <div class="section-header">
+                <div class="step-num">5</div>
+                <h2>المرحلة 5: الأمان والمصادقة (Identity & JWT)</h2>
+            </div>
+            <div class="callout callout-tip">
+                <strong>🔐 إستراتيجية الأمان المعتمدة في المشاريع الفخمة:</strong>
+                <ul>
+                    <li><strong>Access Token (15 دقيقة):</strong> يُرسل في ترويسة الطلب <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+                    <li><strong>Refresh Token (7 أيام):</strong> يُخزن مشفراً في قاعدة البيانات لتجديد الـ Access Token.</li>
+                    <li><strong>Device Trust:</strong> التحقق من معرف الجهاز وإرسال رمز OTP عند محاولة الدخول من جهاز جديد.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section: Step 6 -->
+        <section id="step-6">
+            <div class="section-header">
+                <div class="step-num">6</div>
+                <h2>المرحلة 6: طبقة الـ API (المتحكمات و Middleware)</h2>
+            </div>
+
+            <h3>1. المتحكم النحيف (Thin Controller)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.API/Controllers/CitizensController.cs</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code><span class="c-kw">using</span> MediatR;
+<span class="c-kw">using</span> Microsoft.AspNetCore.Mvc;
+<span class="c-kw">using</span> Microsoft.AspNetCore.Authorization;
+<span class="c-kw">using</span> Huwiyati.Application.Citizens.Commands;
+
+<span class="c-kw">namespace</span> Huwiyati.API.Controllers;
+
+[<span class="c-tp">ApiController</span>]
+[<span class="c-tp">Route</span>(<span class="c-st">"api/v1/citizens"</span>)]
+[<span class="c-tp">Authorize</span>]
+<span class="c-kw">public class</span> <span class="c-tp">CitizensController</span> : <span class="c-tp">ControllerBase</span>
+{
+    <span class="c-kw">private readonly</span> <span class="c-tp">ISender</span> <span class="c-pr">_sender</span>;
+
+    <span class="c-kw">public</span> <span class="c-fn">CitizensController</span>(<span class="c-tp">ISender</span> sender) => <span class="c-pr">_sender</span> = sender;
+
+    [<span class="c-tp">HttpPost</span>(<span class="c-st">"register"</span>)]
+    [<span class="c-tp">ProducesResponseType</span>(<span class="c-kw">typeof</span>(<span class="c-tp">Guid</span>), <span class="c-tp">StatusCodes</span>.<span class="c-pr">Status201Created</span>)]
+    [<span class="c-tp">ProducesResponseType</span>(<span class="c-tp">StatusCodes</span>.<span class="c-pr">Status400BadRequest</span>)]
+    <span class="c-kw">public async</span> <span class="c-tp">Task</span>&lt;<span class="c-tp">IActionResult</span>&gt; <span class="c-fn">Register</span>([<span class="c-tp">FromBody</span>] <span class="c-tp">RegisterCitizenCommand</span> command)
+    {
+        <span class="c-kw">var</span> citizenId = <span class="c-kw">await</span> <span class="c-pr">_sender</span>.<span class="c-fn">Send</span>(command);
+        <span class="c-kw">return</span> <span class="c-fn">CreatedAtAction</span>(<span class="c-st">"GetById"</span>, <span class="c-kw">new</span> { id = citizenId }, citizenId);
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Section: Step 7 -->
+        <section id="step-7">
+            <div class="section-header">
+                <div class="step-num">7</div>
+                <h2>المرحلة 7: التوثيق والاختبار</h2>
+            </div>
+            <h3>ملفات الاختبار المباشرة (requests.http)</h3>
+            <div class="code-box">
+                <div class="code-header">
+                    <span>Huwiyati.API/requests.http</span>
+                    <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                </div>
+                <pre><code>@host = https://localhost:7001
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+<span class="c-cm">### تسجيل مواطن جديد</span>
+POST {{host}}/api/v1/citizens/register
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nationalNumber": "10020030040",
+  "fullName": "محمد أحمد اليماني",
+  "birthDate": "1995-05-12T00:00:00Z",
+  "gender": 1
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Section: Golden Rules -->
+        <section id="golden-rules">
+            <div class="section-header">
+                <h2>القواعد الذهبية العشر لمبرمج الـ .NET المحترف</h2>
+            </div>
+            
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>1. النواة مقدسة (Pure Domain)</h4>
+                    <p>مشروع <code>Domain</code> لا يحتوي على أي حزمة خارجية ولا يعرف نوع قاعدة البيانات نهائياً.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>2. لا ترجع Entity في الـ API</h4>
+                    <p>استخدم الـ <code>DTOs</code> دائماً. إرجاع الكيان يسرب أسرار قاعدة البيانات ويسبب حلقات لا نهائية.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>3. المتحكم النحيف (Thin Controllers)</h4>
+                    <p>الـ <code>Controller</code> وظيفته فقط استقبال الطلب وتمريره دون منطق عمل.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>4. لا تكثر من الـ Try-Catch</h4>
+                    <p>دع الأخطاء ترتفع إلى الـ <code>Middleware</code> العام ليعالجها ويسجلها ويوحد شكل الاستجابة.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>5. احذر من N+1 Query</h4>
+                    <p>عند جلب بيانات مرتبطة استخدم <code>Include</code> أو <code>Select</code> لإسقاط الأعمدة المطلوبة فقط.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>6. استخدم AsNoTracking</h4>
+                    <p>في كل استعلامات القراءة فقط (Queries) استخدم <code>AsNoTracking()</code> لرفع الأداء.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>7. نظف ملف Program.cs</h4>
+                    <p>قسم تسجيل الخدمات في دوال امتدادية (Extension Methods) منظمة.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>8. الحذف الناعم (Soft Delete)</h4>
+                    <p>في الأنظمة السيادية والهويات، البيانات لا تُحذف أبداً بل تعطل بحقل <code>IsDeleted</code>.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>9. التحقق المسبق (Validation)</h4>
+                    <p>استخدم <code>FluentValidation</code> لعزل شروط المدخلات قبل وصولها لمنطق المعالجة الداخلي.</p>
+                </div>
+                <div class="rule-card">
+                    <h4>10. احمِ الأسرار والمفاتيح</h4>
+                    <p>لا تضع كلمات المرور ومفاتيح الـ JWT في كود المشروع بل في <code>User Secrets</code> أو <code>Environment Variables</code>.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function copyCode(btn) {
+            const pre = btn.parentElement.nextElementSibling;
+            const text = pre.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = 'تم النسخ!';
+                btn.style.backgroundColor = '#10b981';
+                btn.style.color = '#ffffff';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.backgroundColor = '';
+                    btn.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

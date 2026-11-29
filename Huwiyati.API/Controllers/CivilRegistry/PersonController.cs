@@ -11,6 +11,7 @@ using Huwiyati.Application.CivilRegistry.Queries;
 [ApiController]
 [Route("api/v1/[controller]")]
 [Authorize(Roles = AppRoles.SuperAdmin)]
+[Tags("Persons")]
 public class PersonController : ControllerBase
 {
     private readonly GetAllCitizensHandler _getAllCitizensHandler;

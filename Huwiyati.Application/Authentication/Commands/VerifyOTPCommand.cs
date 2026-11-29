@@ -20,4 +20,9 @@ public class VerifyOTPCommand
     /// Gets or sets the 6-digit verification code string.
     /// </summary>
     public string Code { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the unique hardware or fingerprint device identifier to trust upon successful verification.
+    /// </summary>
+    public string DeviceIdentifier { get; set; } = string.Empty;
 }
