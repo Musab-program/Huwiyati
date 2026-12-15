@@ -1,9 +1,11 @@
 namespace Huwiyati.Application.Documents.DeathCertificate.DTOs;
 
+using Huwiyati.Application.Common.Interfaces;
+
 /// <summary>
 /// Represents data transfer object for death certificate records.
 /// </summary>
-public class DeathCertificateDto
+public class DeathCertificateDto : IVerifiableDocumentDto
 {
     /// <summary>
     /// Gets or sets the unique identifier of the death certificate.
@@ -24,6 +26,11 @@ public class DeathCertificateDto
     /// Gets or sets the encrypted QR code verification payload.
     /// </summary>
     public string? QrCodePayload { get; set; }
+
+    /// <summary>
+    /// Gets or sets the full web verification URL built from the QR code payload.
+    /// </summary>
+    public string? VerificationUrl { get; set; }
 
     /// <summary>
     /// Gets or sets the person identifier of the deceased citizen.

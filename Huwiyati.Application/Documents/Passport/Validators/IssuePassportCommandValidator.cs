@@ -24,5 +24,11 @@ public class IssuePassportCommandValidator : AbstractValidator<IssuePassportComm
         // Passport Type Validation
         RuleFor(v => v.PassportType)
             .IsInEnum().WithMessage("Invalid passport type specified.");
+
+        When(v => !string.IsNullOrWhiteSpace(v.PhotoUrl), () =>
+        {
+            RuleFor(v => v.PhotoUrl)
+                .MaximumLength(500).WithMessage("Photo URL must not exceed 500 characters.");
+        });
     }
 }

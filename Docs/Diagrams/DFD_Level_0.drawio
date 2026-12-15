@@ -1,0 +1,196 @@
+<mxfile host="Electron" modified="2026-12-05T11:02:00.000Z" agent="Huwiyati-Architect" version="24.0.0" type="device">
+  <diagram id="huwiyati-dfd-level-0" name="DFD Level 0">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title-0" value="&lt;b style=&quot;font-size:18px;color:#0F172A&quot;&gt;مخطط تدفق البيانات — المستوى صفر (DFD Level 0 / Context Diagram)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;منصة «هويتي» الرقمية والخدمات المدنية (Huwiyati Backend)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="327" y="25" width="1000" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Central Process 0 (Yourdon Circle) -->
+        <mxCell id="P0" value="&lt;b style=&quot;font-size:18px;color:#1D4ED8&quot;&gt;0&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:15px&quot;&gt;نظام هويتي الرقمية&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:15px&quot;&gt;والخدمات المدنية&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;Huwiyati Core System&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="717" y="432" width="220" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- Left External Entities (Sharp Rectangles) -->
+        <mxCell id="E4" value="&lt;b style=&quot;font-size:14px&quot;&gt;المشرف العام&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;SuperAdmin&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="70" y="130" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E3" value="&lt;b style=&quot;font-size:14px&quot;&gt;مدير الفرع&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;Branch Admin&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="70" y="310" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E2" value="&lt;b style=&quot;font-size:14px&quot;&gt;الموظف&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;Employee&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="70" y="500" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E1" value="&lt;b style=&quot;font-size:14px&quot;&gt;المواطن&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;Citizen&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="70" y="690" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E5" value="&lt;b style=&quot;font-size:14px&quot;&gt;الجهة المتحققة&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;External QR Verifier&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="70" y="880" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Right External Systems (Sharp Rectangles) -->
+        <mxCell id="E6" value="&lt;b style=&quot;font-size:14px&quot;&gt;خادم البريد الإلكتروني&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;SMTP Email Server&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1364" y="325" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E7" value="&lt;b style=&quot;font-size:14px&quot;&gt;خدمة الذكاء الاصطناعي&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569&quot;&gt;Google Gemini API&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1364" y="675" width="220" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flows: SuperAdmin (E4) <-> P0 -->
+        <mxCell id="f-e4-in" value="بيانات الفروع والمديرين، طلبات الاستعلام ونقل الصلاحية" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0.40;entryY=0.01;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E4" target="P0">
+          <mxGeometry x="-0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="154" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e4-out" value="تقارير الفروع والسجل المدني والحسابات" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0.06;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E4">
+          <mxGeometry x="0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="772" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: Branch Admin (E3) <-> P0 -->
+        <mxCell id="f-e3-in" value="بيانات الدخول وبصمة الجهاز، وإدارة موظفي الفرع" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0.08;entryY=0.18;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E3" target="P0">
+          <mxGeometry x="-0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="334" />
+              <mxPoint x="670" y="472" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e3-out" value="صلاحية الجلسة الإدارية وتقارير موظفي الفرع" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.03;exitY=0.30;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E3">
+          <mxGeometry x="0.38" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="498" />
+              <mxPoint x="640" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: Employee (E2) <-> P0 -->
+        <mxCell id="f-e2-in" value="بيانات الدخول، تفعيل الحسابات، الوثائق والسفر، وتحديث الطلبات" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0.01;entryY=0.41;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E2" target="P0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f-e2-out" value="صلاحية الجلسة الفرعية، سجلات الوثائق، وطابور طلبات الفرع" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.01;exitY=0.59;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flows: Citizen (E1) <-> P0 -->
+        <mxCell id="f-e1-in" value="بيانات التسجيل والمصادقة، طلبات الخدمات والمرفقات، استفسارات الشات" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0.03;entryY=0.70;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E1" target="P0">
+          <mxGeometry x="-0.38" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="714" />
+              <mxPoint x="640" y="586" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e1-out" value="رموز الجلسة، الوثائق و QR، حالة الطلبات، الإشعارات، وردود الشات" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.08;exitY=0.82;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E1">
+          <mxGeometry x="0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="612" />
+              <mxPoint x="670" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: External Verifier (E5) <-> P0 -->
+        <mxCell id="f-e5-in" value="رمز التحقق المشفر (QR Payload)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0.25;entryY=0.94;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E5" target="P0">
+          <mxGeometry x="-0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="772" y="904" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e5-out" value="تقرير صلاحية الوثيقة وبيانات الحامل" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.40;exitY=0.99;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E5">
+          <mxGeometry x="0.36" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: P0 <-> SMTP Server (E6) -->
+        <mxCell id="f-e6-out" value="رسائل البريد الإلكتروني ورموز التحقق (OTP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0.06;exitDx=0;exitDy=0;entryX=0;entryY=0.28;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E6">
+          <mxGeometry x="0.17" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="882" y="348" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e6-in" value="حالة تسليم البريد الإلكتروني" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=0.96;entryY=0.29;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E6" target="P0">
+          <mxGeometry x="-0.30" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="385" />
+              <mxPoint x="985" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data Flows: P0 <-> Google Gemini API (E7) -->
+        <mxCell id="f-e7-out" value="نص الاستفسار وسياق قاعدة المعرفة (RAG)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.96;exitY=0.71;exitDx=0;exitDy=0;entryX=0;entryY=0.28;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P0" target="E7">
+          <mxGeometry x="0.30" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="588" />
+              <mxPoint x="985" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="f-e7-in" value="الإجابة المولدة ومتجهات التضمين الدلالي" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=0.75;entryY=0.94;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E7" target="P0">
+          <mxGeometry x="-0.17" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="882" y="735" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend Group (Bottom Right) -->
+        <mxCell id="legend-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1224" y="965" width="360" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;دليل الرموز القياسي (Yourdon &amp;amp; DeMarco)&lt;/b&gt;" style="text;html=1;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1244" y="972" width="320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-ext-icon" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1518" y="1006" width="44" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-ext-txt" value="كيان خارجي أو نظام متكامل (External Entity)" style="text;html=1;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="1005" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-proc-icon" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1526" y="1038" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-proc-txt" value="العملية المركزية للنظام (Process 0)" style="text;html=1;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="1039" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-flow-icon" value="" style="endArrow=classic;html=1;strokeColor=#1E293B;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1515" y="1086" as="sourcePoint" />
+            <mxPoint x="1564" y="1086" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg-flow-txt" value="تدفق البيانات (Data Flow)" style="text;html=1;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="1073" width="270" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,9 +1,11 @@
 namespace Huwiyati.Application.Documents.NationalIdCard.DTOs;
 
+using Huwiyati.Application.Common.Interfaces;
+
 /// <summary>
 /// Represents data transfer object containing National ID card details returned to clients.
 /// </summary>
-public class NationalIdCardDto
+public class NationalIdCardDto : IVerifiableDocumentDto
 {
     /// <summary>
     /// Gets or sets the unique identifier of the national ID card record.
@@ -54,6 +56,11 @@ public class NationalIdCardDto
     /// Gets or sets the encrypted QR code verification payload.
     /// </summary>
     public string? QrCodePayload { get; set; }
+
+    /// <summary>
+    /// Gets or sets the full web verification URL built from the QR code payload.
+    /// </summary>
+    public string? VerificationUrl { get; set; }
 
     /// <summary>
     /// Gets or sets the textual representation of the card status.

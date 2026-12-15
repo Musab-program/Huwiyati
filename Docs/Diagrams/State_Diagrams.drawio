@@ -1,0 +1,452 @@
+<mxfile host="Electron" modified="2026-12-05T11:46:00.000Z" agent="Huwiyati-Architect" version="24.0.0" type="device">
+  <!-- ==================== TAB 1: SERVICE REQUEST LIFECYCLE ==================== -->
+  <diagram id="state-service-request" name="1. ServiceRequest (طلبات الخدمة)">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1050" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s1-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط الحالة — دورة حياة طلب الخدمة (&lt;span dir=&quot;ltr&quot;&gt;ServiceRequest / RequestStatus&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;وفق التنفيذ الفعلي في &lt;span dir=&quot;ltr&quot;&gt;CreateServiceRequestHandler&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;ChangeServiceRequestStatusHandler&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;CancelServiceRequestHandler&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="227" y="24" width="1200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Initial State -->
+        <mxCell id="s1-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="90" y="315" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <!-- States -->
+        <mxCell id="s1-pending" value="&lt;b style=&quot;font-size:14px&quot;&gt;Pending (قيد الانتظار)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #93C5FD;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / GenerateRequestNumber()&lt;br&gt;entry / SaveHistory(Pending)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="272" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-review" value="&lt;b style=&quot;font-size:14px&quot;&gt;UnderReview (قيد المراجعة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #93C5FD;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / SaveHistory(UnderReview)&lt;br&gt;entry / RaiseStatusChangedEvent()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="810" y="272" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-approved" value="&lt;b style=&quot;font-size:14px&quot;&gt;Approved (معتمد)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #93C5FD;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / SaveHistory(Approved)&lt;br&gt;entry / RaiseStatusChangedEvent()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="272" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-cancelled" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Cancelled (ملغي)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Set RejectionReason&lt;br&gt;entry / SaveHistory(Cancelled)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="610" width="250" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-rejected" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Rejected (مرفوض)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Save RejectionReason&lt;br&gt;entry / SaveHistory(Rejected)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="810" y="610" width="260" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-issued" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Issued (مُصدَر)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / FulfillDocumentAsync()&lt;br&gt;entry / Set CompletedDate = UtcNow&lt;br&gt;entry / SaveHistory(Issued)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="595" width="270" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Final States (Bullseye) -->
+        <mxCell id="s1-end-can" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="445" y="800" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-end-rej" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="920" y="800" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-end-iss" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="800" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Transitions -->
+        <mxCell id="s1-t0" value="CreateServiceRequest&lt;br&gt;[Branch.IsActive &amp;amp;&amp;amp; PayloadValid]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-start" target="s1-pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t1" value="ChangeStatus(UnderReview)&lt;br&gt;[Employee.BranchId == BranchId]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-pending" target="s1-review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t2" value="ChangeStatus(Approved)&lt;br&gt;[Employee.BranchId == BranchId]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-review" target="s1-approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t3" value="CancelServiceRequest&lt;br&gt;[Status == Pending Only&lt;br&gt;&amp;amp;&amp;amp; (Owner OR BranchStaff)]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-pending" target="s1-cancelled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t4" value="ChangeStatus(Rejected)&lt;br&gt;[!IsNullOrEmpty(RejectionReason)]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-review" target="s1-rejected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t5" value="ChangeStatus(Issued)&lt;br&gt;/ FulfillDocumentAsync()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.6;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s1-approved" target="s1-issued">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1-t6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s1-cancelled" target="s1-end-can">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-t7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s1-rejected" target="s1-end-rej">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-t8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s1-issued" target="s1-end-iss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 2: ACCOUNT & DEVICE TRUST LIFECYCLE ==================== -->
+  <diagram id="state-account-device" name="2. Account &amp; Device (الحساب والأجهزة)">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s2-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط الحالة — دورة حياة حساب المستخدم وتوثيق الأجهزة (&lt;span dir=&quot;ltr&quot;&gt;AccountStatus &amp;amp; UserDevice&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;وفق منطق &lt;span dir=&quot;ltr&quot;&gt;Register&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;VerifyOTP&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;ActivateCitizenAccount&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;Login&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;Deactivate/Reactivate&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;RemoveDevice&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="177" y="20" width="1300" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- TOP PANEL: AccountStatus -->
+        <mxCell id="s2-panel-acc" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;أولاً: دورة حياة حالة الحساب (ApplicationUser.Status — AccountStatus)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="1534" height="510" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-a-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="105" y="335" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-a-pend" value="&lt;b style=&quot;font-size:14px;color:#92400E&quot;&gt;PendingActivation&lt;br&gt;(بانتظار التفعيل الحضوري)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCD34D;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;internal / VerifyOTP : EmailConfirmed=true&lt;br&gt;internal / UpdateUnverifiedAccountAsync()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEFCE8;strokeColor=#CA8A04;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="287" width="290" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-a-act" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Active (حساب نشط)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Set ActivatedAt = UtcNow&lt;br&gt;do / Allow Account Access &amp;amp; Services&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="860" y="287" width="260" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-a-deact" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Deactivated (معطّل)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / UntrustAllUserDevices()&lt;br&gt;entry / Raise AccountDeactivatedEvent&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="287" width="265" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Account Transitions -->
+        <mxCell id="s2-at0" value="Register&lt;br&gt;[Person Exists &amp;amp;&amp;amp; !Deceased]&lt;br&gt;/ SendOTP()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-a-start" target="s2-a-pend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-at-self" value="VerifyOTP [Valid Code] / Set EmailConfirmed &amp;amp; TrustDevice&lt;br&gt;OR Re-Register / UpdateEmailPhonePassword()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;strokeColor=#92400E;strokeWidth=1.3;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#92400E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-a-pend" target="s2-a-pend">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="427" y="210" />
+              <mxPoint x="543" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s2-at1" value="ActivateCitizenAccount&lt;br&gt;[by Employee/Admin &amp;amp;&amp;amp; !Deceased]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-a-pend" target="s2-a-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-at2" value="DeactivateAccount&lt;br&gt;[Password + OTP Valid]&lt;br&gt;/ UntrustAllDevices()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-a-act" target="s2-a-deact">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1055" y="210" />
+              <mxPoint x="1356" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s2-at3" value="ReactivateAccount&lt;br&gt;[Password + OTP Valid]&lt;br&gt;/ IssueJWT &amp;amp; RaiseEvent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-a-deact" target="s2-a-act">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1356" y="495" />
+              <mxPoint x="1055" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- BOTTOM PANEL: UserDevice -->
+        <mxCell id="s2-panel-dev" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;ثانياً: دورة حياة الثقة بالجهاز (UserDevice.IsTrusted)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="645" width="1534" height="475" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-d-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="105" y="868" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-d-untrust" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Untrusted (جهاز غير موثوق)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;IsTrusted = false&lt;br&gt;entry / SendOTP &amp;amp; Block AccessToken&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="430" y="820" width="290" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-d-trust" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Trusted (جهاز موثوق)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;IsTrusted = true&lt;br&gt;do / Allow Login &amp;amp; Issue JWT&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="820" width="290" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Device Transitions -->
+        <mxCell id="s2-dt0" value="Register (New Device)&lt;br&gt;OR Login [Unrecognized Device]&lt;br&gt;/ Raise NewDeviceLoginAttemptEvent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-d-start" target="s2-d-untrust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-dt1" value="VerifyOTP (التسجيل) OR VerifyDevice (الدخول)&lt;br&gt;[Valid OTP Code] / Set IsTrusted = true &amp;amp; IssueJWT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-d-untrust" target="s2-d-trust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="745" />
+              <mxPoint x="1175" y="745" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s2-dt2" value="RemoveDevice (إلغاء الثقة) OR DeactivateAccount&lt;br&gt;/ Set IsTrusted = false" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-d-trust" target="s2-d-untrust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1175" y="1030" />
+              <mxPoint x="575" y="1030" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s2-dt-self" value="Login [Same Device]&lt;br&gt;/ Update LastLogin&lt;br&gt;&amp;amp; Issue JWT + Refresh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s2-d-trust" target="s2-d-trust">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="859" />
+              <mxPoint x="1420" y="911" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 3: SOVEREIGN DOCUMENTS LIFECYCLE ==================== -->
+  <diagram id="state-sovereign-docs" name="3. Documents (الوثائق السيادية)">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s3-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط الحالة — دورة حياة الوثائق السيادية (&lt;span dir=&quot;ltr&quot;&gt;NationalIdCard, Family &amp;amp; Passport&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;الأرشفة غير الماحية عند التجديد والمراقبة اليومية عبر &lt;span dir=&quot;ltr&quot;&gt;DocumentExpirationMonitorJob&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="227" y="20" width="1200" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- TOP PANEL: NationalIdCard & Family -->
+        <mxCell id="s3-panel-id" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;أولاً: البطاقة الشخصية والبطاقة العائلية (NationalIdCardStatus &amp;amp; FamilyStatus — صلاحية 10 سنوات)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="1534" height="450" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-c-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="105" y="315" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-c-act" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Active (سارية / نشطة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Generate 11-digit Number &amp;amp; 256-bit QR&lt;br&gt;do / Valid = 10 Years (Verifiable via QR)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="430" y="262" width="320" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-c-exp" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Expired (منتهية الصلاحية)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Preserve Historical Record&lt;br&gt;do / Fail QR Verification (Expired)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="262" width="300" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-c-end" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="312" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Transitions: National ID / Family -->
+        <mxCell id="s3-ct0" value="IssueNationalIdCard OR CreateFamilyCard&lt;br&gt;[CivilRegistryBranch &amp;amp;&amp;amp; NoActiveCard &amp;amp;&amp;amp; !Deceased]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-c-start" target="s3-c-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-ct-self" value="DocumentExpirationMonitorJob (كل 24 ساعة)&lt;br&gt;[RemainingDays in {90, 60, 30, 7, 1}] / Raise DocumentsExpiringEvent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;strokeColor=#0369A1;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-c-act" target="s3-c-act">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="526" y="185" />
+              <mxPoint x="654" y="185" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s3-ct1" value="RenewNationalIdCard / RenewFamilyCard&lt;br&gt;[RemainingDays &amp;lt;= 90] / IssueNewVersion(Active)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-c-act" target="s3-c-exp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-ct2" value="DocumentExpirationMonitorJob&lt;br&gt;[ExpiryDate &amp;lt;= Today]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-c-act" target="s3-c-exp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-ct3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s3-c-exp" target="s3-c-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM PANEL: Passport -->
+        <mxCell id="s3-panel-pass" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;ثانياً: جواز السفر (PassportStatus — صلاحية 6 سنوات)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="1534" height="530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-p-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="105" y="810" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-p-act" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Active (جواز ساري)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Generate Passport No. (05) &amp;amp; 256-bit QR&lt;br&gt;do / Valid = 6 Years &amp;amp; Permit TravelRecords&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="430" y="757" width="320" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-p-exp" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Expired (منتهي الصلاحية)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Archive &amp;amp; Block TravelRecords&lt;br&gt;do / Fail QR Verification (Expired)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="757" width="300" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-p-end" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="807" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Transitions: Passport -->
+        <mxCell id="s3-pt0" value="IssuePassport&lt;br&gt;[ImmigrationBranch &amp;amp;&amp;amp; NoActivePassport &amp;amp;&amp;amp; !Deceased]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-p-start" target="s3-p-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-pt-self1" value="DocumentExpirationMonitorJob (كل 24 ساعة)&lt;br&gt;[RemainingDays in {180, 90, 30, 7, 1}] / Raise DocumentsExpiringEvent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;strokeColor=#0369A1;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-p-act" target="s3-p-act">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="526" y="680" />
+              <mxPoint x="654" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s3-pt-self2" value="AddTravelRecord [Status == Active &amp;amp;&amp;amp; ImmigrationBranch]&lt;br&gt;/ Log Departure/Arrival &amp;amp; Notify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.4;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-p-act" target="s3-p-act">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="526" y="965" />
+              <mxPoint x="654" y="965" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s3-pt1" value="RenewPassport&lt;br&gt;[RemainingDays &amp;lt;= 180] / IssueNewPassport(Active)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-p-act" target="s3-p-exp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-pt2" value="DocumentExpirationMonitorJob&lt;br&gt;[ExpiryDate &amp;lt;= Today]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s3-p-act" target="s3-p-exp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-pt3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s3-p-exp" target="s3-p-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 4: CIVIL REGISTRY & FAMILY MEMBER LIFECYCLE ==================== -->
+  <diagram id="state-civil-family" name="4. Civil &amp; Family (السجل والأسرة)">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s4-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط الحالة — دورة حياة المواطن في السجل المدني وأفراد الأسرة وعقود الزواج&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;وفق منطق &lt;span dir=&quot;ltr&quot;&gt;IssueBirthCertificate&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;IssueDeathCertificate&lt;/span&gt; و &lt;span dir=&quot;ltr&quot;&gt;UpdateFamilyMemberStatusHandler (PersonStatus &amp;amp; FamilyMemberStatus)&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="177" y="20" width="1300" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- TOP PANEL: PersonStatus -->
+        <mxCell id="s4-panel-per" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;أولاً: الحالة المدنية والحياتية للمواطن (Person.PersonStatus)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="95" width="1534" height="335" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-p-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="110" y="220" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-p-act" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Active (على قيد الحياة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;do / Permit Registration, Documents &amp;amp; Requests&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="380" y="175" width="290" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-p-dec" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Deceased (متوفى)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Update Active FamilyMembers = Deceased&lt;br&gt;entry / Notify Living Family &amp;amp; Block All Services&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="175" width="320" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-p-end" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="217" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-pt0" value="IssueBirthCertificate&lt;br&gt;OR IssueNationalIdCard (New)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-p-start" target="s4-p-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-pt1" value="IssueDeathCertificate OR UpdateFamilyMemberStatus(Deceased)&lt;br&gt;/ Set PersonStatus = Deceased" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-p-act" target="s4-p-dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-pt2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s4-p-dec" target="s4-p-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM PANEL: FamilyMemberStatus & MarriageStatus -->
+        <mxCell id="s4-panel-fam" value="&lt;b style=&quot;font-size:14px;color:#1E3A8A&quot;&gt;ثانياً: دورة حياة عضو الأسرة وعقد الزواج (FamilyMemberStatus &amp;amp; MarriageStatus)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingTop=8;spacingRight=14;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="460" width="1534" height="670" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="110" y="758" width="34" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-act" value="&lt;b style=&quot;font-size:14px;color:#166534&quot;&gt;Active (عضو نشط في الأسرة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #86EFAC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / LeftAt = null&lt;br&gt;(MarriageContract.Status = Active للزوجة)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2.5;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="340" y="705" width="290" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-div" value="&lt;b style=&quot;font-size:14px;color:#92400E&quot;&gt;Divorced (مطلّقة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCD34D;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Set MarriageContract.Status = Divorced&lt;br&gt;entry / Set Person.MaritalStatus = Divorced &amp;amp; LeftAt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEFCE8;strokeColor=#CA8A04;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="515" width="360" height="125" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-sep" value="&lt;b style=&quot;font-size:14px;color:#0369A1&quot;&gt;Separated (منفصل لأسرة مستقلة)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #7DD3FC;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Set LeftAt = UtcNow (or Command.LeftAt)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#F0F9FF;strokeColor=#0369A1;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="715" width="360" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-dec" value="&lt;b style=&quot;font-size:14px;color:#991B1B&quot;&gt;Deceased (متوفى)&lt;/b&gt;&lt;hr style=&quot;border:none;border-top:1px solid #FCA5A5;margin:6px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;entry / Set PersonStatus = Deceased &amp;amp; LeftAt&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="920" width="360" height="115" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-f-end" value="" style="ellipse;html=1;shape=endState;fillColor=#0F172A;strokeColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="958" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Family Transitions -->
+        <mxCell id="s4-ft0" value="CreateFamilyCard&lt;br&gt;OR AddWife&lt;br&gt;OR IssueBirthCertificate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1E293B;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-start" target="s4-f-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Active -> Divorced (upper route) & Divorced -> Active (lower route) -->
+        <mxCell id="s4-ft1" value="UpdateMemberStatus(Divorced)&lt;br&gt;[Relationship == Wife]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeColor=#CA8A04;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#92400E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-act" target="s4-f-div">
+          <mxGeometry x="0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="553" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s4-ft1-back" value="UpdateMemberStatus(Active)&lt;br&gt;[Relationship != Head] / Clear LeftAt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.85;entryY=0;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.3;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-div" target="s4-f-act">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="586" y="609" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Active <-> Separated -->
+        <mxCell id="s4-ft2" value="UpdateMemberStatus(Separated) [Relationship != Head]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;strokeColor=#0369A1;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-act" target="s4-f-sep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-ft2-back" value="UpdateMemberStatus(Active) [Relationship != Head] / Clear LeftAt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.69;entryDx=0;entryDy=0;strokeColor=#15803D;strokeWidth=1.3;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#166534;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-sep" target="s4-f-act">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Active -> Deceased -->
+        <mxCell id="s4-ft3" value="IssueDeathCertificate OR UpdateMemberStatus(Deceased)&lt;br&gt;[Relationship != Head (on Direct Update)]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Segoe UI;fontSize=11;fontColor=#991B1B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s4-f-act" target="s4-f-dec">
+          <mxGeometry x="0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="485" y="978" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s4-ft4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0F172A;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="s4-f-dec" target="s4-f-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

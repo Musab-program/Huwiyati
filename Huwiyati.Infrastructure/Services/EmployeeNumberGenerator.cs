@@ -61,11 +61,19 @@ public class EmployeeNumberGenerator : IEmployeeNumberGenerator
 
         int branchIndex = organizationBranchIds.IndexOf(branch.Id) + 1; // e.g. 1, 10, 15...
 
-        // 4. Count total employees in THIS specific branch to get next sequence
+        // 4. Count total employees in THIS specific branch and ensure uniqueness against existing numbers
         int employeeIndex = await _context.Employees
             .CountAsync(e => e.BranchId == branchId, cancellationToken) + 1;
 
+        string candidateNumber;
+        do
+        {
+            candidateNumber = $"{orgCode}-{currentYear}-{branchIndex:D3}-{employeeIndex:D4}";
+            employeeIndex++;
+        }
+        while (await _context.Employees.AnyAsync(e => e.EmployeeNumber == candidateNumber, cancellationToken));
+
         // Format Result: 01-2026-015-0001
-        return $"{orgCode}-{currentYear}-{branchIndex:D3}-{employeeIndex:D4}";
+        return candidateNumber;
     }
 }

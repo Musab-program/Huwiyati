@@ -74,6 +74,11 @@ public interface IIdentityService
     Task<bool> IsUserActiveAsync(Guid userId, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Retrieves the current <see cref="AccountStatus"/> of a specified user, or <c>null</c> if not found.
+    /// </summary>
+    Task<AccountStatus?> GetAccountStatusAsync(Guid userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Assigns specified roles to a user account.
     /// </summary>
     Task<bool> AssignUserRolesAsync(Guid userId, string[] roles, CancellationToken cancellationToken = default);
@@ -92,6 +97,11 @@ public interface IIdentityService
     /// Gets the list of roles assigned to a specified user.
     /// </summary>
     Task<IList<string>> GetUserRolesAsync(Guid userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Checks whether at least one other active SuperAdmin user exists besides the specified user.
+    /// </summary>
+    Task<bool> HasOtherActiveSuperAdminAsync(Guid excludeUserId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Changes a user's account status (Active, Deactivated, Suspended).

@@ -1,11 +1,12 @@
 namespace Huwiyati.Application.Documents.Passport.DTOs;
 
+using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Domain.Enums;
 
 /// <summary>
 /// Represents data transfer object containing passport issuance and citizen details.
 /// </summary>
-public class PassportDto
+public class PassportDto : IVerifiableDocumentDto
 {
     /// <summary>
     /// Gets or sets the unique identifier of the passport record.
@@ -56,6 +57,11 @@ public class PassportDto
     /// Gets or sets the encrypted QR code payload for identity verification.
     /// </summary>
     public string? QrCodePayload { get; set; }
+
+    /// <summary>
+    /// Gets or sets the full web verification URL built from the QR code payload.
+    /// </summary>
+    public string? VerificationUrl { get; set; }
 
     /// <summary>
     /// Gets or sets the operational status of the passport (e.g. Active, Expired, Revoked).

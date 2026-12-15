@@ -3,6 +3,7 @@ namespace Huwiyati.Application.Common.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Common.Models;
+using Huwiyati.Domain.Constants;
 
 /// <summary>
 /// Provides extension methods for validating organization branches and their operational status against business requirements.
@@ -201,5 +202,69 @@ public static class BranchValidationExtensions
             OrganizationId = branchData.OrganizationId,
             OrganizationName = branchData.OrganizationName
         };
+    }
+
+    /// <summary>
+    /// Validates whether the authenticated staff user is authorized to perform Civil Registry citizen account management operations.
+    /// </summary>
+    /// <param name="context">The database context instance.</param>
+    /// <param name="identityService">The identity management service.</param>
+    /// <param name="userId">The authenticated user identifier.</param>
+    /// <param name="allowSuperAdmin">Whether users holding <see cref="AppRoles.SuperAdmin"/> are permitted.</param>
+    /// <param name="allowEmployee">Whether regular Civil Registry employees are permitted (otherwise Admin or SuperAdmin only).</param>
+    /// <param name="cancellationToken">A cancellation token that can be used to cancel the asynchronous operation.</param>
+    /// <returns>Authorization outcome containing validity flag, error message, and HTTP status code.</returns>
+    public static async Task<(bool IsAuthorized, string ErrorMessage, int StatusCode)> ValidateCivilRegistryStaffAccessAsync(
+        this IApplicationDbContext context,
+        IIdentityService identityService,
+        Guid userId,
+        bool allowSuperAdmin,
+        bool allowEmployee,
+        CancellationToken cancellationToken = default)
+    {
+        if (userId == Guid.Empty)
+        {
+            return (false, "Invalid or missing User ID claim in token.", 401);
+        }
+
+        var roles = await identityService.GetUserRolesAsync(userId, cancellationToken);
+
+        if (roles.Contains(AppRoles.SuperAdmin))
+        {
+            return allowSuperAdmin
+                ? (true, string.Empty, 200)
+                : (false, "Access Denied: SuperAdmin is not permitted for this operation.", 403);
+        }
+
+        bool isAdmin = roles.Contains(AppRoles.Admin);
+        bool isEmployee = roles.Contains(AppRoles.Employee);
+
+        if (!isAdmin && (!allowEmployee || !isEmployee))
+        {
+            return (false, "Access Denied: Insufficient administrative privileges.", 403);
+        }
+
+        var branchInfo = await context.Employees
+            .AsNoTracking()
+            .Where(e => e.UserId == userId && e.IsActive)
+            .Select(e => new
+            {
+                BranchIsActive = e.Branch.IsActive,
+                OrgIsActive = e.Branch.Organization.IsActive,
+                OrgName = e.Branch.Organization.Name
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (branchInfo == null || !branchInfo.BranchIsActive || !branchInfo.OrgIsActive)
+        {
+            return (false, "Access Denied: Staff member is not assigned to an active branch.", 403);
+        }
+
+        if (!branchInfo.OrgName.Contains("الأحوال المدنية"))
+        {
+            return (false, "Access Denied: This operation is restricted to Civil Registry branches only.", 403);
+        }
+
+        return (true, string.Empty, 200);
     }
 }

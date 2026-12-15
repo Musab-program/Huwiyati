@@ -98,8 +98,19 @@ public class RenewNationalIdCardHandler
             activeCard.Status = NationalIdCardStatus.Expired;
         }
 
-        // 4. Update Person optional profile fields cleanly
-        await UpdatePersonProfileIfProvidedAsync(person, command, cancellationToken);
+        // 4. Update Person optional profile fields and validate biometric portrait photo
+        UpdatePersonOptionalFields(person, command);
+
+        var photoError = await person.ApplyAndEnsurePhotoAsync(
+            command.PhotoUrl,
+            _fileStorageService,
+            "Personal photo is required to renew a National ID Card because no existing photo was found for this citizen.",
+            cancellationToken);
+
+        if (photoError != null)
+        {
+            return ApiResponse<NationalIdCardDto>.Failure(photoError, statusCode: 400);
+        }
 
         // 5. Calculate new IssueDate (today UTC) and ExpiryDate (+10 years)
         var newIssueDate = today;
@@ -144,21 +155,11 @@ public class RenewNationalIdCardHandler
             responseDto, message: "National ID Card renewed successfully with a new 10-year validity.", statusCode: 200);
     }
 
-    // Encapsulated method updating optional Person profile fields and cleaning up old photo file
-    private async Task UpdatePersonProfileIfProvidedAsync(Person person, RenewNationalIdCardCommand command, CancellationToken ct)
+    private static void UpdatePersonOptionalFields(Person person, RenewNationalIdCardCommand command)
     {
         if (command.MaritalStatus.HasValue) person.MaritalStatus = command.MaritalStatus.Value;
         if (!string.IsNullOrWhiteSpace(command.Governorate)) person.Governorate = command.Governorate;
         if (!string.IsNullOrWhiteSpace(command.District)) person.District = command.District;
         if (!string.IsNullOrWhiteSpace(command.AddressDetails)) person.AddressDetails = command.AddressDetails;
-        
-        if (!string.IsNullOrWhiteSpace(command.PhotoUrl))
-        {
-            if (!string.IsNullOrWhiteSpace(person.PhotoUrl) && person.PhotoUrl != command.PhotoUrl)
-            {
-                await _fileStorageService.DeletePhotoAsync(person.PhotoUrl, ct);
-            }
-            person.PhotoUrl = command.PhotoUrl;
-        }
     }
 }

@@ -1,0 +1,429 @@
+<mxfile host="Electron" modified="2026-12-05T15:03:00.000Z" agent="Huwiyati-Architect" version="24.0.0" type="device">
+  <!-- ==================== TAB 1: AUTHENTICATION & DEVICE VERIFICATION ==================== -->
+  <diagram id="seq-auth-device" name="1. المصادقة وبصمة الجهاز">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1220" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s1-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط التسلسل — تسجيل الدخول، التحقق من الدور، وبصمة الجهاز (&lt;span dir=&quot;ltr&quot;&gt;UML 2.5 Sequence&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;&lt;span dir=&quot;ltr&quot;&gt;AuthController ← LoginHandler / VerifyDeviceHandler ← IdentityService &amp;amp; TokenService ← ApplicationDbContext &amp;amp; EmailService&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="127" y="18" width="1400" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines Headers -->
+        <mxCell id="s1-h1" value="&lt;b&gt;المستخدم&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="105" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-h2" value="&lt;b&gt;ValidationFilter &amp;amp;&lt;br&gt;AuthController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-h3" value="&lt;b&gt;LoginHandler &amp;amp;&lt;br&gt;VerifyDeviceHandler&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="575" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-h4" value="&lt;b&gt;IdentityService &amp;amp;&lt;br&gt;TokenService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="855" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-h5" value="&lt;b&gt;ApplicationDbContext&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(Devices, OTP, Refresh, Notif)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-h6" value="&lt;b&gt;EmailService&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(SMTP MailKit)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="102" width="190" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Vertical Lifelines -->
+        <mxCell id="s1-ll1" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="125" y="188" as="sourcePoint" /><mxPoint x="125" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-ll2" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="400" y="160" as="sourcePoint" /><mxPoint x="400" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-ll3" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="160" as="sourcePoint" /><mxPoint x="680" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-ll4" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="960" y="160" as="sourcePoint" /><mxPoint x="960" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-ll5" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1240" y="160" as="sourcePoint" /><mxPoint x="1240" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-ll6" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1505" y="160" as="sourcePoint" /><mxPoint x="1505" y="1165" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Combined Fragment: alt (Trusted vs Untrusted Device) -->
+        <mxCell id="s1-alt" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="85" y="445" width="1490" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-alt-tag" value="&lt;b&gt;alt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="445" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-alt-g1" value="&lt;b&gt;[device != null &amp;amp;&amp;amp; device.IsTrusted == true]&lt;/b&gt;&lt;br&gt;&lt;span dir=&quot;rtl&quot;&gt;(جهاز موثوق)&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="145" y="446" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-alt-sep" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#1E3A8A;strokeWidth=1.4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="85" y="592" as="sourcePoint" /><mxPoint x="1575" y="592" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-alt-g2" value="&lt;b&gt;[else: جهاز جديد أو غير موثوق]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="148" y="596" width="230" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Combined Fragment: opt (VerifyDevice continuation) -->
+        <mxCell id="s1-opt" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="85" y="868" width="1490" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-opt-tag" value="&lt;b&gt;opt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="868" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-opt-g" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b&gt;[عند الحاجة لتوثيق الجهاز الجديد عبر &lt;span dir=&quot;ltr&quot;&gt;OTP&lt;/span&gt;]&lt;/b&gt;&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="148" y="869" width="320" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Activation Bars -->
+        <mxCell id="s1-a2-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="393" y="215" width="14" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a3-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="673" y="285" width="14" height="495" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a4-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="953" y="318" width="14" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a5-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1233" y="385" width="14" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a4-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="953" y="510" width="14" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a6-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="1498" y="660" width="14" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a2-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="393" y="908" width="14" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a3-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="673" y="942" width="14" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-a4-3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="953" y="1048" width="14" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="s1-m1" value="1: POST /api/v1/auth/login (command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="125" y="218" as="sourcePoint" /><mxPoint x="393" y="218" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m2" value="2: ValidationFilter.OnActionExecutionAsync()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry x="0.1" relative="1" as="geometry"><mxPoint x="407" y="238" as="sourcePoint" /><mxPoint x="407" y="268" as="targetPoint" /><Array as="points"><mxPoint x="455" y="238" /><mxPoint x="455" y="268" /></Array></mxGeometry></mxCell>
+        <mxCell id="s1-m3" value="3: LoginHandlerAsync(command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="407" y="288" as="sourcePoint" /><mxPoint x="673" y="288" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m4" value="4: CheckUserExistAsync(NationalNumber, Password)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="322" as="sourcePoint" /><mxPoint x="953" y="322" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m5" value="5: UserLoginInfo (Roles, AccountStatus)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="953" y="355" as="sourcePoint" /><mxPoint x="687" y="355" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m6" value="6: فحص Employees / Branches و UserDevices" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="390" as="sourcePoint" /><mxPoint x="1233" y="390" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m7" value="7: بيانات الصلاحية وسجل الجهاز (device)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1233" y="422" as="sourcePoint" /><mxPoint x="687" y="422" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- alt branch 1 -->
+        <mxCell id="s1-m8" value="8: تحديث device.LastLogin = UtcNow" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="485" as="sourcePoint" /><mxPoint x="1240" y="485" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m9" value="9: GenerateToken(claims, roles, org, branch)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="518" as="sourcePoint" /><mxPoint x="953" y="518" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m10" value="10: حفظ RefreshToken في القاعدة" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="548" as="sourcePoint" /><mxPoint x="1240" y="548" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m11" value="11: 200 OK (AccessToken + RefreshToken)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="673" y="575" as="sourcePoint" /><mxPoint x="125" y="575" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- alt branch 2 -->
+        <mxCell id="s1-m12" value="12: حفظ الجهاز (IsTrusted = false) و VerificationCode" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="635" as="sourcePoint" /><mxPoint x="1240" y="635" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m13" value="13: SendOtpEmailAsync(email, otpCode)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="665" as="sourcePoint" /><mxPoint x="1498" y="665" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m14" value="14: deliverySuccess" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1498" y="695" as="sourcePoint" /><mxPoint x="687" y="695" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m15" value="15: NewDeviceLoginAttemptEvent → حفظ Notification" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="732" as="sourcePoint" /><mxPoint x="1240" y="732" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m16" value="16: RequiresDeviceVerification = true" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="673" y="768" as="sourcePoint" /><mxPoint x="407" y="768" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m17" value="17: 200 OK (مطلوب إدخال رمز توثيق الجهاز)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="393" y="805" as="sourcePoint" /><mxPoint x="125" y="805" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- opt VerifyDevice -->
+        <mxCell id="s1-m18" value="18: POST /api/v1/auth/verify-device (command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="125" y="914" as="sourcePoint" /><mxPoint x="393" y="914" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m19" value="19: VerifyDeviceAsync(command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="407" y="948" as="sourcePoint" /><mxPoint x="673" y="948" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m20" value="20: التحقق من OTP وتعيين IsTrusted = true و IsUsed = true" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="982" as="sourcePoint" /><mxPoint x="1240" y="982" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m21" value="21: NewDeviceLoginSuccessEvent → حفظ إشعار التوثيق" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="1018" as="sourcePoint" /><mxPoint x="1240" y="1018" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m22" value="22: GenerateToken(userId, nationalNumber, roles)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="687" y="1052" as="sourcePoint" /><mxPoint x="953" y="1052" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m23" value="23: AccessToken" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="953" y="1080" as="sourcePoint" /><mxPoint x="687" y="1080" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1-m24" value="24: 200 OK (LoginResultDto + AccessToken)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="673" y="1108" as="sourcePoint" /><mxPoint x="125" y="1108" as="targetPoint" /></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 2: SERVICE REQUEST & AUTO-FULFILLMENT ==================== -->
+  <diagram id="seq-service-request" name="2. طلب الخدمة والتنفيذ الآلي">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1200" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s2-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط التسلسل — تقديم طلب الخدمة ومعالجته والتنفيذ الآلي للوثيقة&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;&lt;span dir=&quot;ltr&quot;&gt;Citizen/EmployeeServiceRequestsControllers ← Create &amp;amp; ChangeStatus Handlers ← PayloadValidator &amp;amp; FulfillmentService&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="127" y="18" width="1400" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines Headers -->
+        <mxCell id="s2-h1" value="&lt;b&gt;المواطن&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="95" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-h2" value="&lt;b&gt;موظف الفرع&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-h3" value="&lt;b&gt;ServiceRequests&lt;br&gt;Controllers&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-h4" value="&lt;b&gt;Create &amp;amp; ChangeStatus&lt;br&gt;Handlers&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="755" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-h5" value="&lt;b&gt;PayloadValidator &amp;amp;&lt;br&gt;FulfillmentService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-h6" value="&lt;b&gt;ApplicationDbContext&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(&amp;amp; EventHandlers / Audit)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Vertical Lifelines -->
+        <mxCell id="s2-ll1" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="188" as="sourcePoint" /><mxPoint x="115" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-ll2" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="188" as="sourcePoint" /><mxPoint x="315" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-ll3" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="575" y="160" as="sourcePoint" /><mxPoint x="575" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-ll4" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="860" y="160" as="sourcePoint" /><mxPoint x="860" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-ll5" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1170" y="160" as="sourcePoint" /><mxPoint x="1170" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-ll6" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1480" y="160" as="sourcePoint" /><mxPoint x="1480" y="1140" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Combined Fragment: alt (Issued vs Other Statuses) -->
+        <mxCell id="s2-alt" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="530" y="618" width="1040" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-alt-tag" value="&lt;b&gt;alt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="530" y="618" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-alt-g1" value="&lt;b&gt;[command.NewStatus == Issued]&lt;/b&gt;&lt;br&gt;&lt;span dir=&quot;rtl&quot;&gt;(الإصدار الآلي)&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="619" width="245" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-alt-sep" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#1E3A8A;strokeWidth=1.4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="530" y="818" as="sourcePoint" /><mxPoint x="1570" y="818" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-alt-g2" value="&lt;b&gt;[else: UnderReview / Approved / Rejected]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="822" width="245" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Activation Bars -->
+        <mxCell id="s2-a3-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="568" y="212" width="14" height="250" as="geometry" /></mxCell>
+        <mxCell id="s2-a4-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="853" y="242" width="14" height="210" as="geometry" /></mxCell>
+        <mxCell id="s2-a5-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="1163" y="312" width="14" height="40" as="geometry" /></mxCell>
+        <mxCell id="s2-a3-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="568" y="495" width="14" height="585" as="geometry" /></mxCell>
+        <mxCell id="s2-a4-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="853" y="525" width="14" height="535" as="geometry" /></mxCell>
+        <mxCell id="s2-a5-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="1163" y="655" width="14" height="105" as="geometry" /></mxCell>
+
+        <!-- Messages: Phase A (Citizen creates request) -->
+        <mxCell id="s2-m1" value="1: POST /api/v1/citizen/service-requests (command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="218" as="sourcePoint" /><mxPoint x="568" y="218" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m2" value="2: CreateAsync(command, currentPersonId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="582" y="248" as="sourcePoint" /><mxPoint x="853" y="248" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m3" value="3: فحص Branch النشط و Person (!Deceased) و ServiceType" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="282" as="sourcePoint" /><mxPoint x="1480" y="282" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m4" value="4: ValidatePayload(serviceType.Code, RequestDataJson)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="318" as="sourcePoint" /><mxPoint x="1163" y="318" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m5" value="5: ValidationResult (IsValid = true)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1163" y="348" as="sourcePoint" /><mxPoint x="867" y="348" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m6" value="6: حفظ ServiceRequest (Pending) + History + AuditLogs" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="382" as="sourcePoint" /><mxPoint x="1480" y="382" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m7" value="7: ServiceRequestCreatedEvent → حفظ Notification" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="415" as="sourcePoint" /><mxPoint x="1480" y="415" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m8" value="8: 200 OK (ServiceRequestDto + RequestNumber)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="853" y="445" as="sourcePoint" /><mxPoint x="115" y="445" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Messages: Phase B (Employee changes status + Auto-Fulfillment) -->
+        <mxCell id="s2-m9" value="9: POST /api/v1/employee/service-requests/change-status" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="500" as="sourcePoint" /><mxPoint x="568" y="500" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m10" value="10: ChangeStatusAsync(command, employeeUserId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="582" y="532" as="sourcePoint" /><mxPoint x="853" y="532" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m11" value="11: فحص الحالة (!Cancelled &amp;amp;&amp;amp; !Issued) وعزل الفرع (BranchId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="564" as="sourcePoint" /><mxPoint x="1480" y="564" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m12" value="12: requestEntity" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1480" y="594" as="sourcePoint" /><mxPoint x="867" y="594" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- alt 1: Issued -->
+        <mxCell id="s2-m13" value="13: FulfillDocumentAsync(request, serviceTypeCode, nationalNo)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="660" as="sourcePoint" /><mxPoint x="1163" y="660" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m14" value="14: تشغيل معالج الوثيقة (توليد الرقم + QR + أرشفة القديم)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1177" y="692" as="sourcePoint" /><mxPoint x="1480" y="692" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m15" value="15: تم إصدار/تجديد الوثيقة" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1480" y="724" as="sourcePoint" /><mxPoint x="1177" y="724" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m16" value="16: ApiResponse&lt;bool&gt;.Success(true)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1163" y="754" as="sourcePoint" /><mxPoint x="867" y="754" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m17" value="17: CompletedDate = UtcNow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="772" as="sourcePoint" /><mxPoint x="867" y="802" as="targetPoint" /><Array as="points"><mxPoint x="920" y="772" /><mxPoint x="920" y="802" /></Array></mxGeometry></mxCell>
+
+        <!-- alt 2: Else -->
+        <mxCell id="s2-m18" value="18: تحديث Status (و RejectionReason عند الرفض)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="858" as="sourcePoint" /><mxPoint x="867" y="894" as="targetPoint" /><Array as="points"><mxPoint x="925" y="858" /><mxPoint x="925" y="894" /></Array></mxGeometry></mxCell>
+
+        <!-- Final steps -->
+        <mxCell id="s2-m19" value="19: حفظ RequestStatusHistory + SaveChangesAsync (AuditLogs)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="962" as="sourcePoint" /><mxPoint x="1480" y="962" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m20" value="20: ServiceRequestStatusChangedEvent → إشعار المواطن" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="867" y="998" as="sourcePoint" /><mxPoint x="1480" y="998" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m21" value="21: ServiceRequestDto" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="853" y="1034" as="sourcePoint" /><mxPoint x="582" y="1034" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2-m22" value="22: 200 OK (تأكيد تحديث حالة الطلب)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="568" y="1068" as="sourcePoint" /><mxPoint x="315" y="1068" as="targetPoint" /></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 3: DEATH CERTIFICATE CASCADE & QR VERIFICATION ==================== -->
+  <diagram id="seq-death-qr" name="3. شهادة الوفاة والتحقق QR">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s3-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط التسلسل — إصدار شهادة الوفاة وتداعيات الأسرة، وبوابة التحقق عبر (&lt;span dir=&quot;ltr&quot;&gt;QR&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;&lt;span dir=&quot;ltr&quot;&gt;DeathCertificateController &amp;amp; VerificationController ← IssueDeath &amp;amp; VerifyQr Handlers ← QRCodeService &amp;amp; EventHandler&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="127" y="18" width="1400" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines Headers -->
+        <mxCell id="s3-h1" value="&lt;b&gt;الموظف&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="95" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-h2" value="&lt;b&gt;الجهة الفاحصة&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569&quot;&gt;(QR)&lt;/font&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-h3" value="&lt;b&gt;DeathCertificate &amp;amp;&lt;br&gt;Verification Controllers&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="470" y="102" width="215" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-h4" value="&lt;b&gt;IssueDeath &amp;amp;&lt;br&gt;VerifyQr Handlers&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-h5" value="&lt;b&gt;DocumentNumberGen&lt;br&gt;&amp;amp; QRCodeService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-h6" value="&lt;b&gt;ApplicationDbContext&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(&amp;amp; DeathIssuedEventHandler)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="102" width="215" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Vertical Lifelines -->
+        <mxCell id="s3-ll1" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="188" as="sourcePoint" /><mxPoint x="115" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-ll2" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="198" as="sourcePoint" /><mxPoint x="315" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-ll3" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="577" y="160" as="sourcePoint" /><mxPoint x="577" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-ll4" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="865" y="160" as="sourcePoint" /><mxPoint x="865" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-ll5" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1170" y="160" as="sourcePoint" /><mxPoint x="1170" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-ll6" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1477" y="160" as="sourcePoint" /><mxPoint x="1477" y="1100" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Combined Fragment: loop (Family notifications) -->
+        <mxCell id="s3-loop" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="820" y="445" width="740" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-loop-tag" value="&lt;b&gt;loop&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="445" width="56" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-loop-g" value="&lt;b&gt;[لكل فرد حي في الأسرة يملك حساب مستخدم]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="886" y="446" width="320" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Combined Fragment: alt (QR Verification Result) -->
+        <mxCell id="s3-alt" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="285" y="790" width="1275" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-alt-tag" value="&lt;b&gt;alt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="285" y="790" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-alt-g1" value="&lt;b&gt;[تم العثور على وثيقة مطابقة للرمز]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="348" y="791" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-alt-sep" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#1E3A8A;strokeWidth=1.4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="285" y="950" as="sourcePoint" /><mxPoint x="1560" y="950" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-alt-g2" value="&lt;b&gt;[else: لم يُعثر على رمز مطابق]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="348" y="954" width="230" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Activation Bars -->
+        <mxCell id="s3-a3-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="570" y="212" width="14" height="395" as="geometry" /></mxCell>
+        <mxCell id="s3-a4-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="858" y="242" width="14" height="350" as="geometry" /></mxCell>
+        <mxCell id="s3-a5-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="1163" y="312" width="14" height="40" as="geometry" /></mxCell>
+        <mxCell id="s3-a3-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="570" y="654" width="14" height="385" as="geometry" /></mxCell>
+        <mxCell id="s3-a4-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="858" y="685" width="14" height="335" as="geometry" /></mxCell>
+
+        <!-- Messages: Part A -->
+        <mxCell id="s3-m1" value="1: POST /api/v1/death-certificates (command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="218" as="sourcePoint" /><mxPoint x="570" y="218" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m2" value="2: IssueAsync(command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="584" y="248" as="sourcePoint" /><mxPoint x="858" y="248" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m3" value="3: فحص فرع المستشفى والأحوال المدنية والمواطن (!Deceased)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="282" as="sourcePoint" /><mxPoint x="1477" y="282" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m4" value="4: GenerateDeathCertificateNumberAsync() &amp;amp; GenerateVerificationToken()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="318" as="sourcePoint" /><mxPoint x="1163" y="318" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m5" value="5: CertificateNumber (04...) + QrCodePayload" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1163" y="348" as="sourcePoint" /><mxPoint x="872" y="348" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m6" value="6: إنشاء DeathCertificate + تحويل Person &amp;amp; FamilyMembers إلى Deceased" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="385" as="sourcePoint" /><mxPoint x="1477" y="385" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m7" value="7: SaveChangesAsync() + AuditLogs التلقائي" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="418" as="sourcePoint" /><mxPoint x="1477" y="418" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="s3-m8" value="8: DeathCertificateIssuedEventHandler → إضافة Notification" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="492" as="sourcePoint" /><mxPoint x="1477" y="492" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m9" value="9: تم حفظ إشعارات أفراد الأسرة" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1477" y="530" as="sourcePoint" /><mxPoint x="872" y="530" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m10" value="10: 201 Created / 200 OK (DeathCertificateDto)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="858" y="592" as="sourcePoint" /><mxPoint x="115" y="592" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Messages: Part B (QR Verification) -->
+        <mxCell id="s3-m11" value="11: GET /api/v1/verification/{payload} [AllowAnonymous]" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="315" y="660" as="sourcePoint" /><mxPoint x="570" y="660" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m12" value="12: VerifyAsync(qrPayload)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="584" y="692" as="sourcePoint" /><mxPoint x="858" y="692" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m13" value="13: فحص متسلسل (الهوية ← الجواز ← العائلة ← الميلاد ← الوفاة)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="728" as="sourcePoint" /><mxPoint x="1477" y="728" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m14" value="14: سجل الوثيقة المطابقة (أو null)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1477" y="762" as="sourcePoint" /><mxPoint x="872" y="762" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="s3-m15" value="15: فحص Status == Active &amp;amp;&amp;amp; !IsExpired" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="872" y="832" as="sourcePoint" /><mxPoint x="872" y="866" as="targetPoint" /><Array as="points"><mxPoint x="930" y="832" /><mxPoint x="930" y="866" /></Array></mxGeometry></mxCell>
+        <mxCell id="s3-m16" value="16: DocumentVerificationResultDto" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="858" y="896" as="sourcePoint" /><mxPoint x="584" y="896" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m17" value="17: 200 OK (صلاحية الوثيقة وبيانات الحامل)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="570" y="925" as="sourcePoint" /><mxPoint x="315" y="925" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="s3-m18" value="18: ApiResponse.Failure(&quot;Invalid payload&quot;, 404)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="858" y="992" as="sourcePoint" /><mxPoint x="584" y="992" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3-m19" value="19: 404 Not Found" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="570" y="1028" as="sourcePoint" /><mxPoint x="315" y="1028" as="targetPoint" /></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 4: AI CHATBOT (HYBRID RAG & GEMINI) ==================== -->
+  <diagram id="seq-ai-chatbot" name="4. المساعد الذكي (RAG)">
+    <mxGraphModel dx="1500" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" adaptiveColors="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="s4-title" value="&lt;div dir=&quot;rtl&quot; style=&quot;direction:rtl;&quot;&gt;&lt;b style=&quot;font-size:19px;color:#0F172A&quot;&gt;مخطط التسلسل — المساعد الذكي للمواطن المعتمد على (&lt;span dir=&quot;ltr&quot;&gt;Hybrid RAG&lt;/span&gt;) و (&lt;span dir=&quot;ltr&quot;&gt;Google Gemini&lt;/span&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#475569&quot;&gt;&lt;span dir=&quot;ltr&quot;&gt;ChatbotController ← SendChatMessageHandler ← KnowledgeRetriever (IMemoryCache) ← GeminiAiModelClient&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="127" y="18" width="1400" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines Headers -->
+        <mxCell id="s4-h1" value="&lt;b&gt;المواطن&lt;/b&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="95" y="92" width="40" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-h2" value="&lt;b&gt;ChatbotController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="102" width="190" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-h3" value="&lt;b&gt;SendChatMessageHandler&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="545" y="102" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-h4" value="&lt;b&gt;KnowledgeRetriever&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(KnowledgeBase &amp;amp; Cache)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="835" y="102" width="215" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-h5" value="&lt;b&gt;ApplicationDbContext&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(Conversations &amp;amp; Messages)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="102" width="215" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-h6" value="&lt;b&gt;GeminiAiModelClient&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#334155&quot;&gt;(Google Gemini REST API)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0F172A;strokeWidth=1.8;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="102" width="200" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Vertical Lifelines -->
+        <mxCell id="s4-ll1" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="188" as="sourcePoint" /><mxPoint x="115" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-ll2" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="370" y="160" as="sourcePoint" /><mxPoint x="370" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-ll3" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="650" y="160" as="sourcePoint" /><mxPoint x="650" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-ll4" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="942" y="160" as="sourcePoint" /><mxPoint x="942" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-ll5" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1232" y="160" as="sourcePoint" /><mxPoint x="1232" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-ll6" value="" style="endArrow=none;dashed=1;dashPattern=6 4;html=1;strokeColor=#94A3B8;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="160" as="sourcePoint" /><mxPoint x="1510" y="1065" as="targetPoint" /></mxGeometry></mxCell>
+
+        <!-- Combined Fragments: opt 1 (Embeddings) & opt 2 (Live Branches) -->
+        <mxCell id="s4-opt1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="900" y="458" width="675" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-opt1-tag" value="&lt;b&gt;opt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="458" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-opt1-g" value="&lt;b&gt;[UseRemoteEmbeddings &amp;amp;&amp;amp; ApiKey != null]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="962" y="459" width="320" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-opt2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1E3A8A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="900" y="604" width="390" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-opt2-tag" value="&lt;b&gt;opt&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#0F172A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="900" y="604" width="52" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-opt2-g" value="&lt;b&gt;[HasBranchIntent(normalizedQuery) == true]&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Segoe UI;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="962" y="605" width="315" height="22" as="geometry" />
+        </mxCell>
+
+        <!-- Activation Bars -->
+        <mxCell id="s4-a2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="363" y="212" width="14" height="790" as="geometry" /></mxCell>
+        <mxCell id="s4-a3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="643" y="242" width="14" height="730" as="geometry" /></mxCell>
+        <mxCell id="s4-a4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="935" y="388" width="14" height="350" as="geometry" /></mxCell>
+        <mxCell id="s4-a6-1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="1503" y="495" width="14" height="40" as="geometry" /></mxCell>
+        <mxCell id="s4-a6-2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E3A8A;strokeWidth=1.4;" vertex="1" parent="1"><mxGeometry x="1503" y="768" width="14" height="82" as="geometry" /></mxCell>
+
+        <!-- Messages -->
+        <mxCell id="s4-m1" value="1: POST /api/v1/chatbot/messages (command)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="115" y="218" as="sourcePoint" /><mxPoint x="363" y="218" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m2" value="2: SendAsync(command, userId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="377" y="248" as="sourcePoint" /><mxPoint x="643" y="248" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m3" value="3: جلب/إنشاء ChatConversation + آخر 6 رسائل (HistoryWindowSize)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="657" y="285" as="sourcePoint" /><mxPoint x="1232" y="285" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m4" value="4: recentHistory" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1232" y="318" as="sourcePoint" /><mxPoint x="657" y="318" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m5" value="5: بناء searchQuery محلياً من السياق" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="657" y="338" as="sourcePoint" /><mxPoint x="657" y="370" as="targetPoint" /><Array as="points"><mxPoint x="720" y="338" /><mxPoint x="720" y="370" /></Array></mxGeometry></mxCell>
+        <mxCell id="s4-m6" value="6: RetrieveRelevantChunksAsync(searchQuery, topK = 4)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="657" y="392" as="sourcePoint" /><mxPoint x="935" y="392" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m7" value="7: NormalizeArabicText &amp;amp; Lexical Scoring" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="949" y="410" as="sourcePoint" /><mxPoint x="949" y="442" as="targetPoint" /><Array as="points"><mxPoint x="1020" y="410" /><mxPoint x="1020" y="442" /></Array></mxGeometry></mxCell>
+
+        <!-- opt 1 -->
+        <mxCell id="s4-m8" value="8: CreateEmbeddingAsync(searchQuery)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="949" y="498" as="sourcePoint" /><mxPoint x="1503" y="498" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m9" value="9: float[] queryEmbedding" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1503" y="530" as="sourcePoint" /><mxPoint x="949" y="530" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m10" value="10: دمج (0.70 Cosine + 0.30 Lexical)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="949" y="546" as="sourcePoint" /><mxPoint x="949" y="576" as="targetPoint" /><Array as="points"><mxPoint x="1020" y="546" /><mxPoint x="1020" y="576" /></Array></mxGeometry></mxCell>
+
+        <!-- opt 2 -->
+        <mxCell id="s4-m11" value="11: جلب الفروع النشطة (IMemoryCache / DB)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="949" y="646" as="sourcePoint" /><mxPoint x="1232" y="646" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m12" value="12: liveBranchesChunk" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1232" y="684" as="sourcePoint" /><mxPoint x="949" y="684" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="s4-m13" value="13: retrievedChunks (top 4)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="935" y="732" as="sourcePoint" /><mxPoint x="657" y="732" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m14" value="14: GenerateReplyAsync(userMessage, recentHistory, chunks)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="657" y="772" as="sourcePoint" /><mxPoint x="1503" y="772" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m15" value="15: PromptBuilder + generateContent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1503" y="790" as="sourcePoint" /><mxPoint x="1503" y="824" as="targetPoint" /><Array as="points"><mxPoint x="1445" y="790" /><mxPoint x="1445" y="824" /></Array></mxGeometry></mxCell>
+        <mxCell id="s4-m16" value="16: replyContent (CleanPlainTextReply)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1503" y="846" as="sourcePoint" /><mxPoint x="657" y="846" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m17" value="17: حفظ User &amp;amp; Assistant ChatMessages + SourcesJson (بدون AuditLogs)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="657" y="892" as="sourcePoint" /><mxPoint x="1232" y="892" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m18" value="18: SaveChangesAsync()" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1232" y="925" as="sourcePoint" /><mxPoint x="657" y="925" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m19" value="19: SendChatMessageResponseDto" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=10;fontColor=#475569;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="643" y="962" as="sourcePoint" /><mxPoint x="377" y="962" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s4-m20" value="20: 200 OK (الرد الموثق والمصادر)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;dashPattern=6 4;strokeColor=#1E3A8A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="363" y="996" as="sourcePoint" /><mxPoint x="115" y="996" as="targetPoint" /></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

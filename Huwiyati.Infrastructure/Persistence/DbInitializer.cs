@@ -175,9 +175,9 @@ public class DbInitializer
         // -------------------------------------------------------------
         // 4. Seed Persons & Retrieve Actual Database Person Entities
         // -------------------------------------------------------------
-        var pSuperAdminId = Guid.Parse("018f7d9a-3000-7000-8000-000000000001");
-        var pAdminId      = Guid.Parse("018f7d9a-3000-7000-8000-000000000002");
-        var pEmployeeId   = Guid.Parse("018f7d9a-3000-7000-8000-000000000003");
+        var pSuperAdminId       = Guid.Parse("018f7d9a-3000-7000-8000-000000000001");
+        var pAdminId            = Guid.Parse("018f7d9a-3000-7000-8000-000000000002");
+        var pSecondSuperAdminId = Guid.Parse("018f7d9a-3000-7000-8000-000000000003");
         var pFatherId     = Guid.Parse("018f7d9a-3000-7000-8000-000000000004");
         var pMotherId     = Guid.Parse("018f7d9a-3000-7000-8000-000000000005");
         var pSonId        = Guid.Parse("018f7d9a-3000-7000-8000-000000000006");
@@ -228,17 +228,17 @@ public class DbInitializer
             },
             new Person
             {
-                Id = pEmployeeId,
+                Id = pSecondSuperAdminId,
                 NationalNumber = "01011131317",
-                FirstName = "سارة",
-                FatherName = "عبد المجيد",
-                GrandfatherName = "محمد",
+                FirstName = "ضياء",
+                FatherName = "محمد",
+                GrandfatherName = "عبدالمجيد",
                 FamilyName = "السالمي",
-                DateOfBirth = new DateOnly(1998, 5, 20),
+                DateOfBirth = new DateOnly(2005, 2, 2),
                 PlaceOfBirth = "صنعاء",
                 BloodGroup = BloodGroup.OPositive,
-                Gender = Gender.Female,
-                Nationality = "يمنية",
+                Gender = Gender.Male,
+                Nationality = "يمني",
                 MaritalStatus = MaritalStatus.Single,
                 Governorate = "أمانة العاصمة",
                 District = "التحرير",
@@ -358,9 +358,9 @@ public class DbInitializer
         await context.SaveChangesAsync();
 
         // Dynamically resolve actual Person entities from DB to guarantee valid FKs
-        var superAdminPerson = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011135650") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pSuperAdminId);
-        var adminPerson      = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011135651") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pAdminId);
-        var employeePerson   = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011131317") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pEmployeeId);
+        var superAdminPerson       = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011135650") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pSuperAdminId);
+        var adminPerson            = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011135651") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pAdminId);
+        var secondSuperAdminPerson = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01011131317") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pSecondSuperAdminId);
         var fatherPerson     = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01001000001") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pFatherId);
         var motherPerson     = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01001000002") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pMotherId);
         var sonPerson        = await context.Persons.FirstOrDefaultAsync(p => p.NationalNumber == "01001000003") ?? await context.Persons.FirstOrDefaultAsync(p => p.Id == pSonId);
@@ -370,17 +370,17 @@ public class DbInitializer
         // -------------------------------------------------------------
         // 5. Seed ApplicationUsers
         // -------------------------------------------------------------
-        var userSuperAdminId = Guid.Parse("018f7d9a-4000-7000-8000-000000000001");
-        var userAdminId      = Guid.Parse("018f7d9a-4000-7000-8000-000000000002");
-        var userEmployeeId   = Guid.Parse("018f7d9a-4000-7000-8000-000000000003");
-        var userCitizenId    = Guid.Parse("018f7d9a-4000-7000-8000-000000000004");
+        var userSuperAdminId       = Guid.Parse("018f7d9a-4000-7000-8000-000000000001");
+        var userAdminId            = Guid.Parse("018f7d9a-4000-7000-8000-000000000002");
+        var userSecondSuperAdminId = Guid.Parse("018f7d9a-4000-7000-8000-000000000003");
+        var userCitizenId          = Guid.Parse("018f7d9a-4000-7000-8000-000000000004");
 
         var seedUsers = new[]
         {
-            new { DefaultUserId = userSuperAdminId, Person = superAdminPerson, Email = "superadmin@huwiyati.com", PhoneNumber = "770000001", Role = AppRoles.SuperAdmin },
-            new { DefaultUserId = userAdminId,      Person = adminPerson,      Email = "admin@huwiyati.com",      PhoneNumber = "770000002", Role = AppRoles.Admin },
-            new { DefaultUserId = userEmployeeId,   Person = employeePerson,   Email = "employee@huwiyati.com",   PhoneNumber = "770000003", Role = AppRoles.Employee },
-            new { DefaultUserId = userCitizenId,    Person = fatherPerson,     Email = "citizen@huwiyati.com",    PhoneNumber = "770000004", Role = AppRoles.Citizen }
+            new { DefaultUserId = userSuperAdminId,       Person = superAdminPerson,       Email = "superadmin@huwiyati.com",  PhoneNumber = "770000001", Role = AppRoles.SuperAdmin },
+            new { DefaultUserId = userAdminId,            Person = adminPerson,            Email = "admin@huwiyati.com",       PhoneNumber = "770000002", Role = AppRoles.Admin },
+            new { DefaultUserId = userSecondSuperAdminId, Person = secondSuperAdminPerson, Email = "dhiaa.alsalemi@gmail.com", PhoneNumber = "770000003", Role = AppRoles.SuperAdmin },
+            new { DefaultUserId = userCitizenId,          Person = fatherPerson,           Email = "citizen@huwiyati.com",     PhoneNumber = "770000004", Role = AppRoles.Citizen }
         };
 
         foreach (var uData in seedUsers)
@@ -459,23 +459,6 @@ public class DbInitializer
                     UserId = adminUser.Id,
                     BranchId = adenBranchId,
                     EmployeeNumber = "EMP-001",
-                    IsActive = true,
-                    CreatedAt = DateTime.UtcNow
-                });
-            }
-        }
-
-        if (employeePerson != null)
-        {
-            var staffUser = await context.Users.FirstOrDefaultAsync(u => u.PersonId == employeePerson.Id);
-            if (staffUser != null && !await context.Employees.AnyAsync(e => e.UserId == staffUser.Id))
-            {
-                await context.Employees.AddAsync(new Employee
-                {
-                    Id = Guid.NewGuid(),
-                    UserId = staffUser.Id,
-                    BranchId = sanaaBranchId,
-                    EmployeeNumber = "EMP-002",
                     IsActive = true,
                     CreatedAt = DateTime.UtcNow
                 });
@@ -589,7 +572,7 @@ public class DbInitializer
         // -------------------------------------------------------------
         // 10. Seed Birth Certificates (Guaranteed Valid Child, Father, Mother & Hospital FKs)
         // -------------------------------------------------------------
-        var createdByUserId = (employeePerson != null ? (await context.Users.FirstOrDefaultAsync(u => u.PersonId == employeePerson.Id))?.Id.ToString() : null) ?? Guid.NewGuid().ToString();
+        var createdByUserId = (adminPerson != null ? (await context.Users.FirstOrDefaultAsync(u => u.PersonId == adminPerson.Id))?.Id.ToString() : null) ?? Guid.NewGuid().ToString();
 
         var seedCertificates = new[]
         {

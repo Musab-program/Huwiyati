@@ -97,14 +97,16 @@ public class RenewPassportHandler
             activePassport.Status = PassportStatus.Expired;
         }
 
-        // 4. Update photo if provided and delete old image file
-        if (!string.IsNullOrWhiteSpace(command.PhotoUrl))
+        // 4. Update photo if provided (deleting old image file) and ensure citizen has a portrait photo
+        var photoError = await person.ApplyAndEnsurePhotoAsync(
+            command.PhotoUrl,
+            _fileStorageService,
+            "Personal photo is required to renew a Passport because no existing photo was found for this citizen.",
+            cancellationToken);
+
+        if (photoError != null)
         {
-            if (!string.IsNullOrWhiteSpace(person.PhotoUrl) && person.PhotoUrl != command.PhotoUrl)
-            {
-                await _fileStorageService.DeletePhotoAsync(person.PhotoUrl, cancellationToken);
-            }
-            person.PhotoUrl = command.PhotoUrl;
+            return ApiResponse<PassportDto>.Failure(photoError, statusCode: 400);
         }
 
         // 5. Calculate new dates (Issue = Today, Expiry = Today + 6 years)

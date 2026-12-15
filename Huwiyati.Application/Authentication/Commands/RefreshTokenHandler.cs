@@ -9,6 +9,7 @@ using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Common.Models;
 using Huwiyati.Domain.Entities.Authentication;
+using Huwiyati.Domain.Enums;
 
 /// <summary>
 /// Command to request a refreshed JWT token pair using an expired access token and valid refresh token.
@@ -66,20 +67,36 @@ public class RefreshTokenHandler
             return ApiResponse<GenerateTokenModel>.Failure("Refresh token has expired. Please log in again.", statusCode: 400);
         }
 
-        // Step 4: Mark old refresh token as used (EF Core ChangeTracker automatically detects this property modification)
-        storedRefreshToken.IsUsed = true;
+        // Step 3.1: Verify account is still Active before rotating tokens
+        var accountStatus = await _identityService.GetAccountStatusAsync(storedRefreshToken.UserId, cancellationToken);
+        if (accountStatus != AccountStatus.Active)
+        {
+            storedRefreshToken.IsRevoked = true;
+            await _context.SaveChangesAsync(cancellationToken);
+            return ApiResponse<GenerateTokenModel>.Failure("Account is not active or has been suspended.", statusCode: 403);
+        }
 
-        // Step 5: Retrieve user contact and linked Person ID
+        // Step 4: Retrieve user contact and linked Person ID
         var userContact = await _identityService.GetUserContactAndPersonIdAsync(storedRefreshToken.UserId, cancellationToken);
         if (userContact == null)
         {
             return ApiResponse<GenerateTokenModel>.Failure("Associated user account was not found.", statusCode: 404);
         }
 
-        // Step 6: Retrieve Person entity to extract real National Number and Full Name
+        // Step 5: Retrieve Person entity to check vital status and extract National Number and Full Name
         var person = await _context.Persons
             .AsNoTracking()
             .FirstOrDefaultAsync(p => p.Id == userContact.Value.PersonId, cancellationToken);
+
+        if (person?.PersonStatus == PersonStatus.Deceased)
+        {
+            storedRefreshToken.IsRevoked = true;
+            await _context.SaveChangesAsync(cancellationToken);
+            return ApiResponse<GenerateTokenModel>.Failure("Access Denied: Account owner is registered as deceased.", statusCode: 403);
+        }
+
+        // Step 6: Mark old refresh token as used (EF Core ChangeTracker automatically detects this property modification)
+        storedRefreshToken.IsUsed = true;
 
         var fullName = person != null
             ? string.Join(" ", new[] { person.FirstName, person.FatherName, person.GrandfatherName, person.FamilyName }.Where(s => !string.IsNullOrWhiteSpace(s)))

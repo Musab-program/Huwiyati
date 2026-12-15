@@ -20,6 +20,7 @@ public class AdminsController : ControllerBase
     private readonly GetAdminByIdHandler _getAdminByIdHandler;
     private readonly UpdateAdminHandler _updateAdminHandler;
     private readonly RemoveAdminHandler _removeAdminHandler;
+    private readonly DismissAdminHandler _dismissAdminHandler;
     private readonly RestoreAdminHandler _restoreAdminHandler;
     private readonly RequestTransferSuperAdminHandler _requestTransferSuperAdminHandler;
     private readonly ConfirmTransferSuperAdminHandler _confirmTransferSuperAdminHandler;
@@ -34,6 +35,7 @@ public class AdminsController : ControllerBase
         GetAdminByIdHandler getAdminByIdHandler,
         UpdateAdminHandler updateAdminHandler,
         RemoveAdminHandler removeAdminHandler,
+        DismissAdminHandler dismissAdminHandler,
         RestoreAdminHandler restoreAdminHandler,
         RequestTransferSuperAdminHandler requestTransferSuperAdminHandler,
         ConfirmTransferSuperAdminHandler confirmTransferSuperAdminHandler,
@@ -44,6 +46,7 @@ public class AdminsController : ControllerBase
         _getAdminByIdHandler = getAdminByIdHandler;
         _updateAdminHandler = updateAdminHandler;
         _removeAdminHandler = removeAdminHandler;
+        _dismissAdminHandler = dismissAdminHandler;
         _restoreAdminHandler = restoreAdminHandler;
         _requestTransferSuperAdminHandler = requestTransferSuperAdminHandler;
         _confirmTransferSuperAdminHandler = confirmTransferSuperAdminHandler;
@@ -100,6 +103,17 @@ public class AdminsController : ControllerBase
     public async Task<IActionResult> RemoveAdmin(Guid id, CancellationToken cancellationToken)
     {
         var result = await _removeAdminHandler.RemoveAdminRoleAsync(id, cancellationToken);
+        return StatusCode(result.StatusCode, result);
+    }
+
+    /// <summary>
+    /// Completely dismisses an admin (Revokes both Admin and Employee roles and removes them from branch staff)
+    /// Route: DELETE api/v1/admins/{id}/dismiss
+    /// </summary>
+    [HttpDelete("{id:guid}/dismiss")]
+    public async Task<IActionResult> DismissAdmin(Guid id, CancellationToken cancellationToken)
+    {
+        var result = await _dismissAdminHandler.DismissAdminAsync(id, cancellationToken);
         return StatusCode(result.StatusCode, result);
     }
 

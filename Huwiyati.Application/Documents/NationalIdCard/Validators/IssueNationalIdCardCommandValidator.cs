@@ -69,11 +69,19 @@ public class IssueNationalIdCardCommandValidator : AbstractValidator<IssueNation
                 .MaximumLength(200).WithMessage("Address details must not exceed 200 characters.");
 
             RuleFor(x => x.PhotoUrl)
+                .NotEmpty().WithMessage("Personal photo is required when creating a new person.")
                 .MaximumLength(500).WithMessage("Photo URL must not exceed 500 characters.");
 
             RuleFor(x => x.BloodGroup)
                 .NotNull().WithMessage("Blood group is required when creating a new person.")
                 .IsInEnum().WithMessage("Invalid blood group value.");
+        });
+
+        // Validate optional PhotoUrl length when attaching/updating a photo for an existing person
+        When(x => x.PersonId.HasValue && !string.IsNullOrWhiteSpace(x.PhotoUrl), () =>
+        {
+            RuleFor(x => x.PhotoUrl)
+                .MaximumLength(500).WithMessage("Photo URL must not exceed 500 characters.");
         });
 
         // Issue date validation: if provided, must not be in the past

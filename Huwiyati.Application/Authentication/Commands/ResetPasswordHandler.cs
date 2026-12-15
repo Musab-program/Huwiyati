@@ -1,5 +1,6 @@
 using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
+using Huwiyati.Domain.Enums;
 using Huwiyati.Domain.Events.Authentication;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,6 +44,14 @@ public class ResetPasswordHandler
         if (!userId.HasValue || userId.Value == Guid.Empty)
         {
             return ApiResponse<bool>.Failure("Invalid National Number or code.", statusCode: 400);
+        }
+
+        var accountStatus = await _identityService.GetAccountStatusAsync(userId.Value, cancellationToken);
+        if (accountStatus == AccountStatus.Suspended)
+        {
+            return ApiResponse<bool>.Failure(
+                "Your account has been suspended by administration. Please visit a Civil Registry branch.",
+                statusCode: 403);
         }
 
         // 2. Search for valid active verification code

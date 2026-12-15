@@ -1,7 +1,7 @@
 namespace Huwiyati.Application.Authentication.Commands;
 
-using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
+using Huwiyati.Application.Common.Extensions;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Authentication.DTOs;
 using Huwiyati.Domain.Enums;
@@ -28,46 +28,41 @@ public class ActivateCitizenAccountHandler
     }
 
     /// <summary>
-    /// Activates the citizen account matching the specified national number.
+    /// Activates the citizen account matching the specified national number for Civil Registry staff.
     /// </summary>
+    /// <param name="currentUserId">The authenticated Civil Registry staff user identifier.</param>
     /// <param name="nationalNumber">The citizen's national identification number.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>An API response with the updated account status DTO.</returns>
     public async Task<ApiResponse<CitizenAccountStatusDto>> ActivateAccountAsync(
+        Guid currentUserId,
         string nationalNumber,
         CancellationToken cancellationToken = default)
     {
-        // 1. Find Person in Civil Registry
-        var person = await _context.Persons
-            .AsNoTracking()
-            .FirstOrDefaultAsync(p => p.NationalNumber == nationalNumber, cancellationToken);
+        // 1. Verify caller belongs to an active Civil Registry branch
+        var access = await _context.ValidateCivilRegistryStaffAccessAsync(
+            _identityService, currentUserId, allowSuperAdmin: false, allowEmployee: true, cancellationToken);
 
-        if (person == null)
+        if (!access.IsAuthorized)
         {
-            return ApiResponse<CitizenAccountStatusDto>.Failure(
-                "No person record found in Civil Registry with this National Number.",
-                statusCode: 404);
+            return ApiResponse<CitizenAccountStatusDto>.Failure(access.ErrorMessage, statusCode: access.StatusCode);
         }
 
-        if (person.PersonStatus == PersonStatus.Deceased)
-        {
-            return ApiResponse<CitizenAccountStatusDto>.Failure(
-                "Cannot activate an account for a citizen registered as deceased in Civil Registry.",
-                statusCode: 400);
-        }
+        // 2. Resolve Person and registered User Account
+        var (person, userDetails, resolveError) = await CitizenAccountManagementHelper.ResolveRegisteredCitizenAccountAsync(
+            _context,
+            _identityService,
+            nationalNumber,
+            "Cannot activate an account for a citizen registered as deceased in Civil Registry.",
+            cancellationToken);
 
-        // 2. Find User Account for Person via Identity Service
-        var userDetails = await _identityService.GetUserAccountDetailsByPersonIdAsync(person.Id, cancellationToken);
-
-        if (userDetails == null)
+        if (resolveError != null)
         {
-            return ApiResponse<CitizenAccountStatusDto>.Failure(
-                "The citizen has not registered an online account in Huwiyati app yet.",
-                statusCode: 400);
+            return resolveError;
         }
 
         // 3. Verify current account status
-        if (userDetails.Status == AccountStatus.Active)
+        if (userDetails!.Status == AccountStatus.Active)
         {
             return ApiResponse<CitizenAccountStatusDto>.Failure(
                 "Citizen account is already active.",
@@ -91,22 +86,8 @@ public class ActivateCitizenAccountHandler
                 statusCode: 500);
         }
 
-        var fullName = $"{person.FirstName} {person.FatherName} {person.GrandfatherName} {person.FamilyName}".Trim();
-
-        var resultDto = new CitizenAccountStatusDto
-        {
-            PersonId = person.Id,
-            PersonFullName = fullName,
-            NationalNumber = person.NationalNumber,
-            HasRegisteredAccount = true,
-            UserId = userDetails.UserId,
-            Email = userDetails.Email,
-            PhoneNumber = userDetails.PhoneNumber,
-            Status = AccountStatus.Active,
-            CreatedAt = userDetails.CreatedAt,
-            ActivatedAt = DateTime.UtcNow
-        };
-
-        return ApiResponse<CitizenAccountStatusDto>.Success(resultDto, message: "Citizen account has been successfully activated.");
+        return ApiResponse<CitizenAccountStatusDto>.Success(
+            CitizenAccountManagementHelper.BuildStatusDto(person!, userDetails, AccountStatus.Active, DateTime.UtcNow),
+            message: "Citizen account has been successfully activated.");
     }
 }
