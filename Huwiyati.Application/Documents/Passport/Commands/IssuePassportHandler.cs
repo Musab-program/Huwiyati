@@ -18,6 +18,7 @@ public class IssuePassportHandler
     private readonly IApplicationDbContext _context;
     private readonly IDocumentNumberGenerator _documentNumberGenerator;
     private readonly IQRCodeService _qrCodeService;
+    private readonly IFileStorageService _fileStorageService;
     private readonly IDomainEventHandler<PassportIssuedEvent> _passportIssuedEventHandler;
 
     /// <summary>
@@ -26,16 +27,19 @@ public class IssuePassportHandler
     /// <param name="context">The application database context.</param>
     /// <param name="documentNumberGenerator">The generator for official passport numbers.</param>
     /// <param name="qrCodeService">The QR code payload generation service.</param>
+    /// <param name="fileStorageService">The file storage service for photo management.</param>
     /// <param name="passportIssuedEventHandler">The domain event handler for passport issuance notifications.</param>
     public IssuePassportHandler(
         IApplicationDbContext context,
         IDocumentNumberGenerator documentNumberGenerator,
         IQRCodeService qrCodeService,
+        IFileStorageService fileStorageService,
         IDomainEventHandler<PassportIssuedEvent> passportIssuedEventHandler)
     {
         _context = context;
         _documentNumberGenerator = documentNumberGenerator;
         _qrCodeService = qrCodeService;
+        _fileStorageService = fileStorageService;
         _passportIssuedEventHandler = passportIssuedEventHandler;
     }
 
@@ -82,10 +86,16 @@ public class IssuePassportHandler
                 "This person already possesses an active Passport.", statusCode: 400);
         }
 
-        // 4. Update PhotoUrl if provided in request
-        if (!string.IsNullOrWhiteSpace(command.PhotoUrl))
+        // 4. Update PhotoUrl if provided and ensure citizen has a portrait photo
+        var photoError = await person.ApplyAndEnsurePhotoAsync(
+            command.PhotoUrl,
+            _fileStorageService,
+            "Personal photo is required to issue a Passport because no existing photo was found for this citizen.",
+            cancellationToken);
+
+        if (photoError != null)
         {
-            person.PhotoUrl = command.PhotoUrl;
+            return ApiResponse<PassportDto>.Failure(photoError, statusCode: 400);
         }
 
         // 5. Calculate IssueDate (Today) and ExpiryDate (fixed +6 years)

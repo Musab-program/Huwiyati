@@ -20,6 +20,7 @@ public class IssueNationalIdCardHandler
     private readonly IApplicationDbContext _context;
     private readonly IDocumentNumberGenerator _documentNumberGenerator;
     private readonly IQRCodeService _qrCodeService;
+    private readonly IFileStorageService _fileStorageService;
     private readonly IDomainEventHandler<NationalIdCardIssuedEvent> _nationalIdCardIssuedEventHandler;
 
     /// <summary>
@@ -28,16 +29,19 @@ public class IssueNationalIdCardHandler
     /// <param name="context">The application database context.</param>
     /// <param name="documentNumberGenerator">The generator for official document and national numbers.</param>
     /// <param name="qrCodeService">The QR code payload generation service.</param>
+    /// <param name="fileStorageService">The file storage service for photo management.</param>
     /// <param name="nationalIdCardIssuedEventHandler">The domain event handler for card issuance notifications.</param>
     public IssueNationalIdCardHandler(
         IApplicationDbContext context,
         IDocumentNumberGenerator documentNumberGenerator,
         IQRCodeService qrCodeService,
+        IFileStorageService fileStorageService,
         IDomainEventHandler<NationalIdCardIssuedEvent> nationalIdCardIssuedEventHandler)
     {
         _context = context;
         _documentNumberGenerator = documentNumberGenerator;
         _qrCodeService = qrCodeService;
+        _fileStorageService = fileStorageService;
         _nationalIdCardIssuedEventHandler = nationalIdCardIssuedEventHandler;
     }
 
@@ -100,7 +104,6 @@ public class IssueNationalIdCardHandler
                 Governorate = command.Governorate!,
                 District = command.District!,
                 AddressDetails = command.AddressDetails!,
-                PhotoUrl = command.PhotoUrl,
                 BloodGroup = command.BloodGroup!.Value,
                 PersonStatus = PersonStatus.Active
             };
@@ -116,6 +119,18 @@ public class IssueNationalIdCardHandler
         {
             return ApiResponse<NationalIdCardDto>.Failure(
                 "This person already possesses an active National ID Card.", statusCode: 400);
+        }
+
+        // 3.1 Update PhotoUrl if provided and ensure citizen has a portrait photo before issuing
+        var photoError = await person.ApplyAndEnsurePhotoAsync(
+            command.PhotoUrl,
+            _fileStorageService,
+            "Personal photo is required to issue a National ID Card because no existing photo was found for this citizen.",
+            cancellationToken);
+
+        if (photoError != null)
+        {
+            return ApiResponse<NationalIdCardDto>.Failure(photoError, statusCode: 400);
         }
 
         // 4. Calculate IssueDate (default Today) and ExpiryDate (fixed +10 years automatically)

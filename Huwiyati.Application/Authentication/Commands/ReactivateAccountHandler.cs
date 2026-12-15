@@ -53,6 +53,20 @@ public class ReactivateAccountHandler
             return ApiResponse<LoginResultDto>.Failure("Invalid National Number or Password.", statusCode: 401);
         }
 
+        if (userLoginInfo.AccountStatus == AccountStatus.Suspended.ToString())
+        {
+            return ApiResponse<LoginResultDto>.Failure(
+                "Your account has been suspended by administration and cannot be self-reactivated. Please visit a Civil Registry branch.",
+                statusCode: 403);
+        }
+
+        if (userLoginInfo.AccountStatus != AccountStatus.Deactivated.ToString())
+        {
+            return ApiResponse<LoginResultDto>.Failure(
+                "Only deactivated accounts can be reactivated via this endpoint.",
+                statusCode: 400);
+        }
+
         // 2. Verify OTP code
         var verificationCode = await _context.VerificationCodes
             .Where(vc => vc.UserId == userLoginInfo.UserId && !vc.IsUsed)

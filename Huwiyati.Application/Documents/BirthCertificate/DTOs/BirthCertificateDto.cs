@@ -1,9 +1,11 @@
 namespace Huwiyati.Application.Documents.BirthCertificate.DTOs;
 
+using Huwiyati.Application.Common.Interfaces;
+
 /// <summary>
 /// Represents data transfer object for birth certificate details.
 /// </summary>
-public class BirthCertificateDto
+public class BirthCertificateDto : IVerifiableDocumentDto
 {
     /// <summary>
     /// Gets or sets the unique identifier of the birth certificate.
@@ -24,6 +26,11 @@ public class BirthCertificateDto
     /// Gets or sets the encrypted or structured payload encoded in the certificate QR code.
     /// </summary>
     public string? QrCodePayload { get; set; }
+
+    /// <summary>
+    /// Gets or sets the full web verification URL built from the QR code payload.
+    /// </summary>
+    public string? VerificationUrl { get; set; }
 
     /// <summary>
     /// Gets or sets the unique person identifier of the newborn child.

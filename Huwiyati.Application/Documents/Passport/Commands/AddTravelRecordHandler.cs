@@ -72,6 +72,41 @@ public class AddTravelRecordHandler
                 "Cannot add a travel record for a deceased citizen.", statusCode: 400);
         }
 
+        // 3.1 Ensure travel entry date falls within the passport validity period
+        if (command.EntryDate < passport.IssueDate || command.EntryDate > passport.ExpiryDate)
+        {
+            return ApiResponse<TravelRecordDto>.Failure(
+                $"Travel entry date must be within the passport validity period ({passport.IssueDate:yyyy-MM-dd} to {passport.ExpiryDate:yyyy-MM-dd}).",
+                statusCode: 400);
+        }
+
+        // 3.2 Prevent adding a trip while an open trip exists or when dates overlap an existing trip
+        bool hasOpenTrip = await _context.TravelRecords
+            .AnyAsync(t => t.Passport.PersonId == passport.PersonId && t.ExitDate == null, cancellationToken);
+
+        if (hasOpenTrip)
+        {
+            return ApiResponse<TravelRecordDto>.Failure(
+                "Cannot add a new travel record while the citizen has an open travel record without an exit date.",
+                statusCode: 400);
+        }
+
+        var effectiveNewExit = command.ExitDate ?? DateOnly.MaxValue;
+        bool hasOverlappingTrip = await _context.TravelRecords
+            .AnyAsync(t =>
+                t.Passport.PersonId == passport.PersonId &&
+                t.ExitDate != null &&
+                command.EntryDate <= t.ExitDate.Value &&
+                effectiveNewExit >= t.EntryDate,
+                cancellationToken);
+
+        if (hasOverlappingTrip)
+        {
+            return ApiResponse<TravelRecordDto>.Failure(
+                "Travel dates overlap with an existing travel record for this citizen.",
+                statusCode: 400);
+        }
+
         // 4. Create TravelRecord entity
         var travelRecord = new TravelRecord
         {

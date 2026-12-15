@@ -38,6 +38,7 @@ public class PersonConfiguration : IEntityTypeConfiguration<Person>
         builder.Property(p => p.District).HasMaxLength(50).IsRequired();
         builder.Property(p => p.AddressDetails).HasMaxLength(200).IsRequired();
         builder.Property(p => p.PhotoUrl).HasMaxLength(500).IsRequired(false);
+        builder.Property(p => p.PhotoUpdatedAt).IsRequired(false);
 
         // Convert BloodGroup enum to standard symbol ("O+", "O-", etc.) in DB
         builder.Property(p => p.BloodGroup)

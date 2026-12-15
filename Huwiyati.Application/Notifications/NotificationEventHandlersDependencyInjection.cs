@@ -39,12 +39,15 @@ public static class NotificationEventHandlersDependencyInjection
         services.AddScoped<IDomainEventHandler<PasswordResetSuccessEvent>, PasswordResetSuccessEventHandler>();
         services.AddScoped<IDomainEventHandler<AccountDeactivatedEvent>, AccountDeactivatedEventHandler>();
         services.AddScoped<IDomainEventHandler<AccountReactivatedEvent>, AccountReactivatedEventHandler>();
+        services.AddScoped<IDomainEventHandler<AccountSuspendedEvent>, AccountSuspendedEventHandler>();
+        services.AddScoped<IDomainEventHandler<AccountUnsuspendedEvent>, AccountUnsuspendedEventHandler>();
         services.AddScoped<IDomainEventHandler<UserContactUpdatedEvent>, UserContactUpdatedEventHandler>();
 
         // 3. Organization (Admin & Employee) Event Handlers
         services.AddScoped<IDomainEventHandler<AdminAssignedEvent>, AdminAssignedEventHandler>();
         services.AddScoped<IDomainEventHandler<AdminUpdatedEvent>, AdminUpdatedEventHandler>();
         services.AddScoped<IDomainEventHandler<AdminRemovedEvent>, AdminRemovedEventHandler>();
+        services.AddScoped<IDomainEventHandler<AdminDismissedEvent>, AdminDismissedEventHandler>();
         services.AddScoped<IDomainEventHandler<AdminRestoredEvent>, AdminRestoredEventHandler>();
         services.AddScoped<IDomainEventHandler<EmployeeAssignedEvent>, EmployeeAssignedEventHandler>();
         services.AddScoped<IDomainEventHandler<EmployeeUpdatedEvent>, EmployeeUpdatedEventHandler>();

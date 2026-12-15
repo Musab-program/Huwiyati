@@ -67,6 +67,8 @@ public static class DependencyInjection
             services.AddScoped<GetCitizenProfileHandler>();
             services.AddScoped<GetCitizenAccountStatusHandler>();
             services.AddScoped<ActivateCitizenAccountHandler>();
+            services.AddScoped<SuspendCitizenAccountHandler>();
+            services.AddScoped<UnsuspendCitizenAccountHandler>();
             services.AddScoped<GetAllUserAccountsHandler>();
             services.AddScoped<RefreshTokenHandler>();
             services.AddScoped<ChangeEmailHandler>();
@@ -87,6 +89,7 @@ public static class DependencyInjection
             services.AddScoped<GetBranchByIdHandler>();
             services.AddScoped<GetActiveBranchesByOrganizationHandler>();
             services.AddScoped<GetActiveBranchByIdHandler>();
+            services.AddScoped<GetActivationCentersHandler>();
 
             // Register Organization Admin Handlers
             services.AddScoped<AssignAdminHandler>();
@@ -94,6 +97,7 @@ public static class DependencyInjection
             services.AddScoped<GetAdminByIdHandler>();
             services.AddScoped<UpdateAdminHandler>();
             services.AddScoped<RemoveAdminHandler>();
+            services.AddScoped<DismissAdminHandler>();
             services.AddScoped<RestoreAdminHandler>();
             services.AddScoped<RequestTransferSuperAdminHandler>();
             services.AddScoped<ConfirmTransferSuperAdminHandler>();

@@ -1,8 +1,11 @@
 namespace Huwiyati.Application.Family.DTOs;
+
+using Huwiyati.Application.Common.Interfaces;
+
 /// <summary>
 /// Represents data transfer object for a family unit and its registered family card details.
 /// </summary>
-public class FamilyDto
+public class FamilyDto : IVerifiableDocumentDto
 {
     /// <summary>
     /// Gets or sets the unique identifier of the family record.
@@ -53,6 +56,11 @@ public class FamilyDto
     /// Gets or sets the encrypted QR code payload for verification.
     /// </summary>
     public string? QrCodePayload { get; set; }
+
+    /// <summary>
+    /// Gets or sets the full web verification URL built from the QR code payload.
+    /// </summary>
+    public string? VerificationUrl { get; set; }
 
     /// <summary>
     /// Gets or sets the status of the family unit (e.g. Active, Closed).

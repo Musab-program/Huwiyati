@@ -2,6 +2,7 @@ namespace Huwiyati.Application.Documents.NationalIdCard.Commands;
 
 using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
+using Huwiyati.Application.Common.Extensions;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Domain.Entities.CivilRegistry;
 using Huwiyati.Domain.Enums;
@@ -99,14 +100,7 @@ public class UpdatePersonDataHandler
         person.BloodGroup = command.BloodGroup;
         person.LastModifiedAt = DateTime.UtcNow;
 
-        if (!string.IsNullOrWhiteSpace(command.PhotoUrl))
-        {
-            if (!string.IsNullOrWhiteSpace(person.PhotoUrl) && person.PhotoUrl != command.PhotoUrl)
-            {
-                await _fileStorageService.DeletePhotoAsync(person.PhotoUrl, cancellationToken);
-            }
-            person.PhotoUrl = command.PhotoUrl;
-        }
+        await person.ApplyPhotoUpdateAsync(command.PhotoUrl, _fileStorageService, cancellationToken);
 
         _context.Persons.Update(person);
         await _context.SaveChangesAsync(cancellationToken);

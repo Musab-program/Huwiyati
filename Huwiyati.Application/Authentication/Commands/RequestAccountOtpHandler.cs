@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Domain.Entities.Authentication;
+using Huwiyati.Domain.Enums;
 
 /// <summary>
 /// Handles requests to generate and dispatch OTP verification codes for sensitive account operations.
@@ -45,6 +46,13 @@ public class RequestAccountOtpHandler
         if (userLoginInfo == null || !userLoginInfo.Succeeded)
         {
             return ApiResponse<string>.Failure("Invalid National Number or Password.", statusCode: 401);
+        }
+
+        if (userLoginInfo.AccountStatus == AccountStatus.Suspended.ToString())
+        {
+            return ApiResponse<string>.Failure(
+                "Your account has been suspended by administration. Please visit a Civil Registry branch.",
+                statusCode: 403);
         }
 
         // 2. Generate OTP Code and Save to Database

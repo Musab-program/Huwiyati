@@ -19,6 +19,7 @@ public class ServiceCentersLookupController : ControllerBase
     private readonly GetOrganizationsQueryHandler _getOrganizationsQueryHandler;
     private readonly GetActiveBranchesByOrganizationHandler _getActiveBranchesHandler;
     private readonly GetActiveBranchByIdHandler _getActiveBranchByIdHandler;
+    private readonly GetActivationCentersHandler _getActivationCentersHandler;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ServiceCentersLookupController"/> class.
@@ -26,14 +27,17 @@ public class ServiceCentersLookupController : ControllerBase
     /// <param name="getOrganizationsQueryHandler">The organization query handler instance.</param>
     /// <param name="getActiveBranchesHandler">The active branches query handler instance.</param>
     /// <param name="getActiveBranchByIdHandler">The active branch details query handler instance.</param>
+    /// <param name="getActivationCentersHandler">The activation centers query handler instance.</param>
     public ServiceCentersLookupController(
         GetOrganizationsQueryHandler getOrganizationsQueryHandler,
         GetActiveBranchesByOrganizationHandler getActiveBranchesHandler,
-        GetActiveBranchByIdHandler getActiveBranchByIdHandler)
+        GetActiveBranchByIdHandler getActiveBranchByIdHandler,
+        GetActivationCentersHandler getActivationCentersHandler)
     {
         _getOrganizationsQueryHandler = getOrganizationsQueryHandler;
         _getActiveBranchesHandler = getActiveBranchesHandler;
         _getActiveBranchByIdHandler = getActiveBranchByIdHandler;
+        _getActivationCentersHandler = getActivationCentersHandler;
     }
 
     /// <summary>
@@ -78,6 +82,24 @@ public class ServiceCentersLookupController : ControllerBase
     public async Task<IActionResult> GetActiveBranchById(Guid id, CancellationToken cancellationToken)
     {
         var result = await _getActiveBranchByIdHandler.HandleAsync(id, cancellationToken);
+        return StatusCode(result.StatusCode, result);
+    }
+
+    /// <summary>
+    /// Retrieves all active Civil Registry branches available for physical citizen account activation.
+    /// Publicly accessible so unauthenticated or pending-activation citizens can locate activation centers.
+    /// Route: GET api/v1/service-centers-lookup/activation-centers
+    /// </summary>
+    /// <param name="governorate">Optional governorate name filter.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>An API response with the list of active Civil Registry activation centers.</returns>
+    [HttpGet("activation-centers")]
+    [AllowAnonymous]
+    public async Task<IActionResult> GetActivationCenters(
+        [FromQuery] string? governorate,
+        CancellationToken cancellationToken)
+    {
+        var result = await _getActivationCentersHandler.HandleAsync(governorate, cancellationToken);
         return StatusCode(result.StatusCode, result);
     }
 }

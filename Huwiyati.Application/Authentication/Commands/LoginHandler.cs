@@ -66,6 +66,18 @@ public class LoginHandler
                 statusCode: 401);
         }
 
+        // 1.1 Block login for citizens registered as deceased in Civil Registry
+        var person = await _context.Persons
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == userLoginInfo.PersonId, cancellation);
+
+        if (person?.PersonStatus == PersonStatus.Deceased)
+        {
+            return ApiResponse<LoginResultDto>.Failure(
+                "Access Denied: This citizen is registered as deceased in the Civil Registry.",
+                statusCode: 403);
+        }
+
         // 2. Check if Account is Suspended
         if (userLoginInfo.AccountStatus == AccountStatus.Suspended.ToString())
         {
@@ -137,10 +149,7 @@ public class LoginHandler
             validatedOrganizationId = branch.OrganizationId;
         }
 
-        // 6. Get Citizen Details from Civil Registry (Persons)
-        var person = await _context.Persons
-            .AsNoTracking()
-            .FirstOrDefaultAsync(p => p.Id == userLoginInfo.PersonId, cancellation);
+        // 6. Resolve Citizen Full Name from previously loaded Civil Registry record
         var fullName = person != null
             ? $"{person.FirstName} {person.FatherName} {person.GrandfatherName} {person.FamilyName}".Trim()
             : command.NationalNumber;

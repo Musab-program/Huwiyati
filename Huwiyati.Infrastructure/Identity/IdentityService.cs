@@ -184,6 +184,15 @@ public class IdentityService : IIdentityService
     }
 
     /// <summary>
+    /// Retrieves the current <see cref="AccountStatus"/> of the specified user, or <c>null</c> if not found.
+    /// </summary>
+    public async Task<AccountStatus?> GetAccountStatusAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        var user = await _userManager.FindByIdAsync(userId.ToString());
+        return user?.Status;
+    }
+
+    /// <summary>
     /// Assigns a set of roles to a specified user account.
     /// </summary>
     public async Task<bool> AssignUserRolesAsync(Guid userId, string[] roles, CancellationToken cancellationToken = default)
@@ -369,5 +378,14 @@ public class IdentityService : IIdentityService
 
         var result = await _userManager.UpdateAsync(user);
         return result.Succeeded;
+    }
+
+    /// <summary>
+    /// Checks whether at least one other active SuperAdmin user exists besides the specified user.
+    /// </summary>
+    public async Task<bool> HasOtherActiveSuperAdminAsync(Guid excludeUserId, CancellationToken cancellationToken = default)
+    {
+        var superAdmins = await _userManager.GetUsersInRoleAsync(AppRoles.SuperAdmin);
+        return superAdmins.Any(u => u.Id != excludeUserId && u.Status == AccountStatus.Active);
     }
 }

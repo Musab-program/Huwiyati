@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Authentication.DTOs;
+using Huwiyati.Domain.Enums;
 using Huwiyati.Domain.Events.Authentication;
 
 /// <summary>
@@ -47,6 +48,19 @@ public class VerifyDeviceHandler
         if (!userId.HasValue || userId.Value == Guid.Empty)
         {
             return ApiResponse<LoginResultDto>.Failure("Invalid National Number or code.", statusCode: 400);
+        }
+
+        var accountStatus = await _identityService.GetAccountStatusAsync(userId.Value, cancellationToken);
+        if (accountStatus == AccountStatus.Suspended)
+        {
+            return ApiResponse<LoginResultDto>.Failure(
+                "Your account has been suspended by administration. Please visit a service center to reactivate your account.",
+                statusCode: 403);
+        }
+
+        if (accountStatus != AccountStatus.Active)
+        {
+            return ApiResponse<LoginResultDto>.Failure("Account is not active.", statusCode: 403);
         }
 
         // 1. Verify OTP code

@@ -32,34 +32,68 @@ public class VerifyDocumentByQrPayloadQueryHandler
         string qrPayload,
         CancellationToken cancellationToken = default)
     {
-        // Step 1.1: Guard clause against empty or whitespace payloads
+        // Step 1.1: Guard clause against empty or whitespace payloads and extract token if full URL was passed
         if (string.IsNullOrWhiteSpace(qrPayload))
         {
             return ApiResponse<DocumentVerificationResultDto>.Failure("Verification payload cannot be empty.", statusCode: 400);
         }
 
+        var normalizedToken = ExtractToken(qrPayload);
+        if (string.IsNullOrWhiteSpace(normalizedToken))
+        {
+            return ApiResponse<DocumentVerificationResultDto>.Failure("Verification payload cannot be empty.", statusCode: 400);
+        }
+
         // Step 1.2: Check National ID Cards repository
-        var result = await TryVerifyNationalIdCardAsync(qrPayload, cancellationToken);
+        var result = await TryVerifyNationalIdCardAsync(normalizedToken, cancellationToken);
         if (result != null) return ApiResponse<DocumentVerificationResultDto>.Success(result, "Document verified successfully.");
 
         // Step 1.3: Check Passports repository
-        result = await TryVerifyPassportAsync(qrPayload, cancellationToken);
+        result = await TryVerifyPassportAsync(normalizedToken, cancellationToken);
         if (result != null) return ApiResponse<DocumentVerificationResultDto>.Success(result, "Document verified successfully.");
 
         // Step 1.4: Check Family Cards repository
-        result = await TryVerifyFamilyCardAsync(qrPayload, cancellationToken);
+        result = await TryVerifyFamilyCardAsync(normalizedToken, cancellationToken);
         if (result != null) return ApiResponse<DocumentVerificationResultDto>.Success(result, "Document verified successfully.");
 
         // Step 1.5: Check Birth Certificates repository
-        result = await TryVerifyBirthCertificateAsync(qrPayload, cancellationToken);
+        result = await TryVerifyBirthCertificateAsync(normalizedToken, cancellationToken);
         if (result != null) return ApiResponse<DocumentVerificationResultDto>.Success(result, "Document verified successfully.");
 
         // Step 1.6: Check Death Certificates repository
-        result = await TryVerifyDeathCertificateAsync(qrPayload, cancellationToken);
+        result = await TryVerifyDeathCertificateAsync(normalizedToken, cancellationToken);
         if (result != null) return ApiResponse<DocumentVerificationResultDto>.Success(result, "Document verified successfully.");
 
         // Step 1.7: Return 404 Failure if no matching document payload was found
         return ApiResponse<DocumentVerificationResultDto>.Failure("Invalid or unverified document payload.", statusCode: 404);
+    }
+
+    private static string ExtractToken(string rawPayload)
+    {
+        var trimmed = rawPayload.Trim();
+
+        if (Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) &&
+            (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+        {
+            var path = uri.AbsolutePath.TrimEnd('/');
+            var verifyIndex = path.LastIndexOf("/verify/", StringComparison.OrdinalIgnoreCase);
+
+            if (verifyIndex >= 0)
+            {
+                var tokenPart = path[(verifyIndex + "/verify/".Length)..];
+                return Uri.UnescapeDataString(tokenPart);
+            }
+
+            var lastSegment = path.Split('/').LastOrDefault();
+            return string.IsNullOrWhiteSpace(lastSegment) ? string.Empty : Uri.UnescapeDataString(lastSegment);
+        }
+
+        if (trimmed.StartsWith("/verify/", StringComparison.OrdinalIgnoreCase))
+        {
+            return Uri.UnescapeDataString(trimmed["/verify/".Length..]);
+        }
+
+        return trimmed;
     }
 
     /// <summary>

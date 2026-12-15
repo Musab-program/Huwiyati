@@ -2,6 +2,7 @@ namespace Huwiyati.Application.Authentication.Queries;
 
 using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
+using Huwiyati.Application.Common.Extensions;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Authentication.DTOs;
 
@@ -29,14 +30,25 @@ public class GetCitizenAccountStatusHandler
     /// <summary>
     /// Retrieves account and registration status for a citizen using their national identification number.
     /// </summary>
+    /// <param name="currentUserId">The authenticated Civil Registry staff user identifier.</param>
     /// <param name="nationalNumber">The national number to query.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>An API response with the citizen account status DTO.</returns>
     public async Task<ApiResponse<CitizenAccountStatusDto>> GetCitizenAccountStatusAsync(
+        Guid currentUserId,
         string nationalNumber,
         CancellationToken cancellationToken = default)
     {
-        // 1. Check if Person exists in Civil Registry
+        // 1. Verify caller belongs to an active Civil Registry branch
+        var access = await _context.ValidateCivilRegistryStaffAccessAsync(
+            _identityService, currentUserId, allowSuperAdmin: false, allowEmployee: true, cancellationToken);
+
+        if (!access.IsAuthorized)
+        {
+            return ApiResponse<CitizenAccountStatusDto>.Failure(access.ErrorMessage, statusCode: access.StatusCode);
+        }
+
+        // 2. Check if Person exists in Civil Registry
         var person = await _context.Persons
             .AsNoTracking()
             .Where(p => p.NationalNumber == nationalNumber)

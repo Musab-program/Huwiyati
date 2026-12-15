@@ -13,15 +13,17 @@ using Huwiyati.Infrastructure.Identity;
 using Huwiyati.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Add Controllers with Validation Filter & JSON Enum & DateOnly Converters
+// 1. Add Controllers with Validation Filter, Verification URL Filter & JSON Enum & DateOnly Converters
 builder.Services.AddControllers(options =>
     {
         options.Filters.Add<ValidationFilter>();
+        options.Filters.Add<VerificationUrlResultFilter>();
     })
     .AddJsonOptions(options =>
     {
@@ -61,13 +63,23 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-// 4. Configure CORS for Web-Frontend and Mobile App Local Network Testing
+// 4. Configure CORS for Web-Frontend (local and Vercel) and Mobile App Local Network Testing
+var configuredFrontendOrigin = Uri.TryCreate(builder.Configuration["AppSetting:BaseUrl"], UriKind.Absolute, out var frontendUri)
+    ? frontendUri.GetLeftPart(UriPartial.Authority)
+    : null;
+
 var allowedOrigins = new[]
-{
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "http://192.168.43.142:3000"
-};
+    {
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://192.168.43.142:3000",
+        "https://web-frontend-vercel-fzla.vercel.app",
+        configuredFrontendOrigin
+    }
+    .Where(origin => !string.IsNullOrWhiteSpace(origin))
+    .Select(origin => origin!)
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
 
 builder.Services.AddCors(options =>
 {
@@ -128,11 +140,8 @@ var app = builder.Build();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // 5. Configure HTTP request pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.UseCors("AllowFrontend");
 
@@ -144,10 +153,11 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// 6. Seed Initial Data
+// 6. Apply Pending Migrations & Seed Initial Data
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await context.Database.MigrateAsync();
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
     await DbInitializer.SeedAsync(context, roleManager, userManager);

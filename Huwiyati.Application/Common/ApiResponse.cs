@@ -1,11 +1,23 @@
 namespace Huwiyati.Application.Common;
 
 /// <summary>
+/// Non-generic contract enabling response filters to inspect <see cref="ApiResponse{T}.Data"/> uniformly.
+/// </summary>
+public interface IApiResponse
+{
+    /// <summary>
+    /// Returns the untyped response payload data.
+    /// </summary>
+    object? GetData();
+}
+
+/// <summary>
 /// Represents a standardized unified API response envelope for all application operations.
 /// </summary>
 /// <typeparam name="T">The type of data returned in the payload.</typeparam>
-public class ApiResponse<T>
+public class ApiResponse<T> : IApiResponse
 {
+    object? IApiResponse.GetData() => Data;
     /// <summary>
     /// Gets or sets a value indicating whether the operation succeeded.
     /// </summary>

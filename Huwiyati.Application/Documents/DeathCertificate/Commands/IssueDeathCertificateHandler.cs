@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Application.Common.Extensions;
+using Huwiyati.Domain.Constants;
 using Huwiyati.Domain.Entities.Documents;
 using Huwiyati.Domain.Enums;
 using Huwiyati.Application.Documents.DeathCertificate.DTOs;
@@ -18,6 +19,7 @@ public class IssueDeathCertificateHandler
     private readonly IApplicationDbContext _context;
     private readonly IDocumentNumberGenerator _documentNumberGenerator;
     private readonly IQRCodeService _qrCodeService;
+    private readonly IIdentityService _identityService;
     private readonly IDomainEventHandler<DeathCertificateIssuedEvent> _deathCertificateIssuedEventHandler;
 
     /// <summary>
@@ -26,16 +28,19 @@ public class IssueDeathCertificateHandler
     /// <param name="context">The application database context.</param>
     /// <param name="documentNumberGenerator">The generator for official document numbers.</param>
     /// <param name="qrCodeService">The QR code payload generation service.</param>
+    /// <param name="identityService">The identity management service.</param>
     /// <param name="deathCertificateIssuedEventHandler">The domain event handler for death certificate issuance notifications.</param>
     public IssueDeathCertificateHandler(
         IApplicationDbContext context,
         IDocumentNumberGenerator documentNumberGenerator,
         IQRCodeService qrCodeService,
+        IIdentityService identityService,
         IDomainEventHandler<DeathCertificateIssuedEvent> deathCertificateIssuedEventHandler)
     {
         _context = context;
         _documentNumberGenerator = documentNumberGenerator;
         _qrCodeService = qrCodeService;
+        _identityService = identityService;
         _deathCertificateIssuedEventHandler = deathCertificateIssuedEventHandler;
     }
 
@@ -127,10 +132,23 @@ public class IssueDeathCertificateHandler
             member.LeftAt = command.DeathDate.ToDateTime(TimeOnly.MinValue);
         }
 
-        // 9. Save all changes in a single atomic database transaction
+        // 9. Prepare deactivation of linked employee assignments and revocation of sessions/devices
+        var linkedUserId = await _identityService.GetUserIdByPersonIdAsync(person.Id, cancellationToken);
+        if (linkedUserId.HasValue && linkedUserId.Value != Guid.Empty)
+        {
+            await DeactivateDeceasedStaffAndSessionsAsync(linkedUserId.Value, cancellationToken);
+        }
+
+        // 10. Save all changes in a single atomic database transaction
         await _context.SaveChangesAsync(cancellationToken);
 
-        // 9.1 Trigger Domain Event to notify family members
+        // 11. Suspend linked Identity account and remove Admin/redundant SuperAdmin roles
+        if (linkedUserId.HasValue && linkedUserId.Value != Guid.Empty)
+        {
+            await LockDeceasedIdentityAccountAsync(linkedUserId.Value, cancellationToken);
+        }
+
+        // 11.1 Trigger Domain Event to notify family members
         var deceasedFullName = $"{person.FirstName} {person.FatherName} {person.GrandfatherName} {person.FamilyName}".Trim();
         var deathEvent = new DeathCertificateIssuedEvent(person.Id, deceasedFullName);
         await _deathCertificateIssuedEventHandler.HandleAsync(deathEvent, cancellationToken);
@@ -164,5 +182,53 @@ public class IssueDeathCertificateHandler
 
         return ApiResponse<DeathCertificateDto>.Success(
             responseDto, message: "Death certificate issued successfully and person status updated to Deceased.", statusCode: 201);
+    }
+
+    private async Task DeactivateDeceasedStaffAndSessionsAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        var activeEmployees = await _context.Employees
+            .Where(e => e.UserId == userId && e.IsActive)
+            .ToListAsync(cancellationToken);
+
+        foreach (var employee in activeEmployees)
+        {
+            employee.IsActive = false;
+        }
+
+        var activeTokens = await _context.RefreshTokens
+            .Where(rt => rt.UserId == userId && !rt.IsRevoked && !rt.IsUsed)
+            .ToListAsync(cancellationToken);
+
+        foreach (var token in activeTokens)
+        {
+            token.IsRevoked = true;
+        }
+
+        var trustedDevices = await _context.UserDevices
+            .Where(d => d.UserId == userId && d.IsTrusted)
+            .ToListAsync(cancellationToken);
+
+        foreach (var device in trustedDevices)
+        {
+            device.IsTrusted = false;
+        }
+    }
+
+    private async Task LockDeceasedIdentityAccountAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        var userRoles = await _identityService.GetUserRolesAsync(userId, cancellationToken);
+
+        if (userRoles.Contains(AppRoles.Admin))
+        {
+            await _identityService.RemoveUserRoleAsync(userId, AppRoles.Admin, cancellationToken);
+        }
+
+        if (userRoles.Contains(AppRoles.SuperAdmin) &&
+            await _identityService.HasOtherActiveSuperAdminAsync(userId, cancellationToken))
+        {
+            await _identityService.RemoveUserRoleAsync(userId, AppRoles.SuperAdmin, cancellationToken);
+        }
+
+        await _identityService.ChangeAccountStatusAsync(userId, AccountStatus.Suspended, cancellationToken);
     }
 }

@@ -81,6 +81,11 @@ public class Person : AuditableEntity
     public string? PhotoUrl { get; set; }
 
     /// <summary>
+    /// Gets or sets the UTC timestamp when the citizen's portrait photo was last set or replaced.
+    /// </summary>
+    public DateTime? PhotoUpdatedAt { get; set; }
+
+    /// <summary>
     /// Gets or sets the medically verified blood group and Rh factor.
     /// </summary>
     public BloodGroup BloodGroup { get; set; }

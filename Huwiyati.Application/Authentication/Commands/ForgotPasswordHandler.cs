@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Huwiyati.Application.Common;
 using Huwiyati.Application.Common.Interfaces;
 using Huwiyati.Domain.Entities.Authentication;
+using Huwiyati.Domain.Enums;
 using Huwiyati.Domain.Events.Authentication;
 
 /// <summary>
@@ -48,9 +49,16 @@ public class ForgotPasswordHandler
         // 1. Find UserId by National Number
         var userId = await _identityService.GetUserIdByNationalNumberAsync(command.NationalNumber, cancellationToken);
 
-        // 2. If user exists, generate OTP code valid for 5 minutes, save to Database, and send via Email
+        // 2. If user exists and is not suspended, generate OTP code valid for 5 minutes, save to Database, and send via Email
         if (userId.HasValue && userId.Value != Guid.Empty)
         {
+            var accountStatus = await _identityService.GetAccountStatusAsync(userId.Value, cancellationToken);
+            if (accountStatus == AccountStatus.Suspended)
+            {
+                return ApiResponse<bool>.Success(
+                    true,
+                    message: "If an account with this National Number exists, a verification OTP code has been sent to your registered email.");
+            }
             var otpCode = new Random().Next(100000, 999999).ToString();
             var verificationCode = new VerificationCode
             {
